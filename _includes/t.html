@@ -1,0 +1,2 @@
+{%- comment -%}文字小工具：把「【」開頭的部分標成紅字。一般維護不需要改。{%- endcomment -%}
+{%- assign parts = include.x | split: "【" -%}{%- for part in parts -%}{%- if forloop.first -%}{{ part | escape }}{%- else -%}<span class="todo">【{{ part | escape }}</span>{%- endif -%}{%- endfor -%}

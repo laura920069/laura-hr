@@ -1,0 +1,139 @@
+/* 網站外觀設定（顏色、排版、動畫）。一般維護不需要改這個檔案。 */
+:root{--ph:repeating-linear-gradient(45deg,#e6e1d7,#e6e1d7 12px,#efebe3 12px,#efebe3 24px);--none:linear-gradient(transparent,transparent);--ink:#18222d;--muted:#5b6674;--line:#e3dfd6;--bg:#f8f6f1;--bg2:#eef2ef;--card:#fff;--accent:#1f5a4f;--accent2:#c98a3d;--soft:#e2eeea;--warn:#b0563b;--dark:#14211f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.todo{color:var(--warn);font-weight:600}
+.label{font-size:13px;letter-spacing:.2em;color:var(--accent);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.2;margin:8px 0 10px;letter-spacing:.01em}
+h2{font-size:clamp(26px,3.4vw,34px);margin:6px 0 30px}
+h3{font-size:19px;margin:0 0 6px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:13px;margin:0 6px 6px 0}
+
+/* 固定選單：右邊一直有「發信聯絡」 */
+header{position:sticky;top:0;background:rgba(248,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+nav{display:flex;align-items:center;gap:20px;height:62px;overflow-x:auto;white-space:nowrap}
+nav .brand{font-weight:700;margin-right:auto;text-decoration:none;color:var(--ink)}
+nav a{text-decoration:none;color:var(--muted);font-size:15px}nav a:hover{color:var(--accent)}
+nav .cta{background:var(--accent);color:#fff;padding:7px 16px;border-radius:999px;font-weight:600}
+nav .cta:hover{color:#fff}
+
+section{padding:96px 0}
+.alt{background:var(--bg2)}
+
+/* 1. 首屏：背景照片（遠景）＋文字（近景） */
+.hero{position:relative;padding:0 0 80px}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start;width:100%}
+.hero .copy{padding-top:36px}
+.sub{font-size:20px;color:var(--accent);font-weight:600;margin:0}
+.tagline{font-size:17px;color:var(--muted);margin:12px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--accent);background:rgba(255,255,255,.6)}
+.btn.primary{background:var(--accent);color:#fff}
+.photo{margin-top:-200px;border:6px solid var(--bg);aspect-ratio:4/5;border-radius:24px;background:var(--img,var(--none)) center/cover no-repeat,var(--ph);box-shadow:0 30px 60px -30px rgba(20,33,31,.45);display:flex;align-items:flex-end;justify-content:center;color:var(--muted);font-size:13px;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
+.stat{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:14px;padding:16px 14px}
+.stat b{display:block;font-size:clamp(22px,2.6vw,30px);color:var(--accent);line-height:1.15;margin-bottom:4px}
+.stat span{font-size:13px;color:var(--muted);line-height:1.5;display:block}
+
+/* 封面：風景照在最上方，大頭照疊在封面下緣 */
+.cover{position:relative;height:clamp(220px,34vw,420px);overflow:hidden}
+.cover .img{position:absolute;inset:-15% 0;background:var(--img,var(--none)) center/cover no-repeat,linear-gradient(120deg,#cfdcd6,#e9e2d4 60%,#d8cfbf);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.cover:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to bottom,transparent,var(--bg))}
+
+/* 2. 職涯快照 */
+.snapshot{background:var(--dark);color:#e8efec;padding:22px 0}
+.snapshot .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-size:15px}
+.snapshot b{color:#f3c98c;font-weight:600;margin-right:6px}
+
+/* 3. 三大代表作：卡片往上疊 */
+.stack{display:flex;flex-direction:column;gap:40px}
+.feat{position:sticky;top:90px;display:grid;grid-template-columns:1fr 1.1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 -10px 40px -20px rgba(20,33,31,.35);min-height:380px}
+.feat:nth-child(2){top:110px}.feat:nth-child(3){top:130px}
+.feat .pic{background:var(--img,var(--none)) center/cover no-repeat,var(--ph);display:flex;align-items:flex-end;padding:14px;color:var(--muted);font-size:13px}
+.feat .txt{padding:36px 40px}
+.feat .big{font-size:clamp(40px,5vw,60px);font-weight:700;color:var(--accent);line-height:1.1}
+.feat .big small{font-size:16px;color:var(--muted);font-weight:500;display:block;margin-top:6px}
+.feat h3{font-size:22px;margin:18px 0 8px}
+.feat p{margin:0 0 12px;color:var(--muted)}
+
+/* 展開區塊（HTML 內建 details，不需 JS） */
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.more{display:inline-block;font-size:14px;color:var(--accent);font-weight:600;margin-top:4px}
+.more:after{content:"  看做法 ＋"}
+details[open]>summary .more:after{content:"  收起 －"}
+.detail{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.detail h4{margin:10px 0 4px;font-size:13px;letter-spacing:.1em;color:var(--accent)}
+.detail ul,.detail ol{margin:0;padding-left:20px}
+.detail p{color:var(--ink)}
+
+/* 作品影片 */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vcard video{display:block;width:100%;aspect-ratio:16/9;background:#dcd6cb;object-fit:cover}
+.vcard .vtxt{padding:18px 22px}
+.vcard .vtxt p{margin:0;color:var(--muted);font-size:15px}
+
+/* 4. 能力地圖 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card ul{margin:10px 0 14px;padding-left:20px}.card li{margin:4px 0;font-size:15px}
+.card .links a{font-size:14px;margin-right:12px}
+
+/* 5. 經歷時間軸 */
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:30px}
+.tl{position:relative;margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.tl:before{content:"";position:absolute;left:-40px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2)}
+.tl .when{font-size:14px;color:var(--muted)}
+.tl .one{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+/* 6. 其他案例 */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+details.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+details.case[open]{grid-column:1/-1;border-color:var(--accent)}
+.case .num{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.12em}
+.case .one{color:var(--muted);font-size:15px;margin:4px 0 8px}
+.case .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.draft{background:#fbeee8;color:var(--warn)}
+.hasimg{color:transparent!important}
+
+/* 7. 差異化 */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;font-weight:600;font-size:15px}
+.step:before{counter-increment:s;content:"0" counter(s);display:block;font-size:12px;color:var(--accent2)}
+.quote{font-size:20px;line-height:1.7;border-left:4px solid var(--accent2);padding-left:20px;margin:0}
+
+/* 8. 學歷 */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}th{width:110px;color:var(--muted);font-weight:600}
+
+/* 9. 聯絡 */
+.contact{background:var(--dark);color:#e8efec;text-align:center}
+.contact .label{color:#f3c98c}.contact h2{color:#fff}
+.contact .btns{justify-content:center}
+.contact .btn{background:transparent;color:#fff;border-color:#8fb5ac}
+.contact .btn.primary{background:#f3c98c;color:var(--dark);border-color:#f3c98c}
+footer{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* 景深與淡入效果：只在支援的瀏覽器啟用 */
+@supports (animation-timeline: view()){
+  .cover .img{animation:depth-land linear both;animation-timeline:scroll(root);animation-range:0 420px}
+  @keyframes depth-land{to{transform:translateY(18%) scale(1.06)}}
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes rise{from{opacity:0;transform:translateY(48px)}}
+  .feat{animation:settle linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+  @keyframes settle{to{transform:scale(.94);filter:brightness(.92)}}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:880px){
+  .videos,.hero .wrap,.grid3,.projects,.case .cols,.diff,.feat{grid-template-columns:1fr}
+  .stats,.flow{grid-template-columns:1fr 1fr}
+  .photo{max-width:220px;order:-1;margin:-120px auto 0}
+  .hero .copy{padding-top:8px}
+  .feat{position:relative;top:0!important}.feat .pic{min-height:200px}
+  nav a:not(.brand):not(.cta){display:none}
+}

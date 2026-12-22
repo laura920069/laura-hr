@@ -1,0 +1,6 @@
+# 網站基本設定。一般維護不需要改這個檔案。
+title: Laura
+exclude:
+  - README.md
+  - images/README.txt
+  - videos/README.txt

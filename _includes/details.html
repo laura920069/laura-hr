@@ -1,0 +1,8 @@
+{%- comment -%}展開內容的小工具：標題＋文字＋條列。一般維護不需要改。{%- endcomment -%}
+{%- for d in include.items -%}
+<div>
+<h4>{{ d.heading | escape }}</h4>
+{%- if d.text %}<p>{% include t.html x=d.text %}</p>{% endif -%}
+{%- if d.points %}<ul>{% for pt in d.points %}<li>{% include t.html x=pt %}</li>{% endfor %}</ul>{% endif -%}
+</div>
+{%- endfor -%}
