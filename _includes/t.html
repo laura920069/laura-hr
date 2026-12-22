@@ -1,2 +1,2 @@
-{%- comment -%}文字小工具：把「【」開頭的部分標成紅字。一般維護不需要改。{%- endcomment -%}
-{%- assign parts = include.x | split: "【" -%}{%- for part in parts -%}{%- if forloop.first -%}{{ part | escape }}{%- else -%}<span class="todo">【{{ part | escape }}</span>{%- endif -%}{%- endfor -%}
+{%- comment -%}文字小工具：只把【待補…】【請確認…】【待確認…】【可補…】【取自…】這類提醒標成紅字；其他【】照常顯示。一般維護不需要改。{%- endcomment -%}
+{%- assign parts = include.x | split: "【" -%}{%- for part in parts -%}{%- if forloop.first -%}{{ part | escape }}{%- else -%}{%- assign head = part | slice: 0, 2 -%}{%- if head == "待補" or head == "請確" or head == "待確" or head == "可補" or head == "取自" -%}<span class="todo">【{{ part | escape }}</span>{%- else -%}【{{ part | escape }}{%- endif -%}{%- endif -%}{%- endfor -%}

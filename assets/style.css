@@ -132,8 +132,32 @@ footer{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:880px){
   .videos,.hero .wrap,.grid3,.projects,.case .cols,.diff,.feat{grid-template-columns:1fr}
   .stats,.flow{grid-template-columns:1fr 1fr}
-  .photo{max-width:220px;order:-1;margin:-120px auto 0}
+  .photo{width:220px;max-width:60vw;order:-1;margin:-120px auto 0}
   .hero .copy{padding-top:8px}
   .feat{position:relative;top:0!important}.feat .pic{min-height:200px}
   nav a:not(.brand):not(.cta){display:none}
 }
+
+/* 塔羅牌圖集：牌堆 → 發牌展開 → 翻面（純 CSS） */
+.deck{--w:150px;--h:220px;--spread:360px;--step:calc(var(--spread) / var(--n));position:relative;height:calc(var(--h) + 70px);margin:26px 0 6px;perspective:1200px}
+.tc{position:absolute;left:50%;top:18px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);transform-origin:50% 130%;transform-style:preserve-3d;
+  --x:calc(var(--o) * var(--step));--r:calc(var(--o) * 4deg);transform:translateX(var(--x)) rotate(var(--r));transition:translate .25s ease,scale .25s ease;z-index:calc(var(--i) + 1)}
+.tc .back,.tc .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;box-shadow:0 14px 28px -14px rgba(20,33,31,.55)}
+.tc .back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 50%,#f3c98c 0 10%,transparent 11%),repeating-conic-gradient(from 0deg,#1f5a4f 0 15deg,#24685c 15deg 30deg);border:5px solid #f3e6cf}
+.tc .face{background:var(--img,var(--none)) center/cover no-repeat,var(--ph);border:5px solid #fff;display:flex;align-items:flex-end}
+.tc .face em{font-style:normal;font-size:12px;line-height:1.4;color:#fff;background:linear-gradient(to top,rgba(20,33,31,.8),transparent);width:100%;padding:18px 8px 8px;border-radius:0 0 9px 9px}
+.tc:hover,.tc:focus-visible{translate:0 -16px;scale:1.06;z-index:20}
+details[open] .tc{animation:deal 1.1s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i) * .14s)}
+@keyframes deal{
+  0%{transform:translate(0,30px) rotate(0) rotateY(180deg)}
+  55%{transform:translateX(var(--x)) rotate(var(--r)) rotateY(180deg)}
+  100%{transform:translateX(var(--x)) rotate(var(--r)) rotateY(0)}}
+.feat .deck{--w:120px;--h:176px;--spread:210px}
+@media(max-width:880px){.deck,.feat .deck{--w:104px;--h:152px;--spread:150px}}
+/* 點牌放大看（純 CSS） */
+.lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(15,24,22,.86);align-items:center;justify-content:center;padding:24px}
+.lightbox:target{display:flex}
+.lightbox .lb-close{position:absolute;inset:0;cursor:zoom-out}
+.lightbox figure{position:relative;margin:0;max-width:min(900px,92vw);text-align:center;pointer-events:none}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:12px;display:block;margin:0 auto}
+.lightbox figcaption{color:#f3e6cf;margin-top:12px;font-size:15px}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  塔羅牌圖集：點開專案時，照片像牌一樣從牌堆發出、展開、翻面。
+  照片在 content.yml 的 gallery 裡設定。一般維護不需要改這個檔案。
+{%- endcomment -%}
+{%- if include.items and include.items.size > 0 -%}
+{%- assign n = include.items.size -%}
+<div class="deck" style="--n:{{ n }}">
+{%- for g in include.items -%}
+{%- assign o2 = forloop.index0 | times: 2 | minus: n | plus: 1 -%}
+{%- capture gid %}g-{{ include.id }}-{{ forloop.index }}{% endcapture -%}
+<a class="tc" href="#{{ gid }}" style="--i:{{ forloop.index0 }};--o:{{ o2 }}" title="{{ g.caption | escape }}">
+<span class="back"></span>
+<span class="face"{% if g.image != "" %} style="--img:url('{{ g.image | relative_url }}')"{% endif %}><em>{{ g.caption | escape }}</em></span>
+</a>
+{%- endfor -%}
+</div>
+{%- for g in include.items -%}
+{%- capture gid %}g-{{ include.id }}-{{ forloop.index }}{% endcapture -%}
+<div class="lightbox" id="{{ gid }}"><a class="lb-close" href="#_" aria-label="關閉"></a>
+<figure>{% if g.image != "" %}<img src="{{ g.image | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy">{% endif %}<figcaption>{{ g.caption | escape }}</figcaption></figure></div>
+{%- endfor -%}
+{%- endif -%}

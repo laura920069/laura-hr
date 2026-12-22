@@ -8,7 +8,9 @@
 #  3. 清單項目用「- 」開頭（減號＋空格）
 #
 #  小技巧：
-#  - 文字裡出現「【」的地方，網站會自動標成紅字，提醒你還沒補
+#  - 寫成【待補…】【請確認…】【待確認…】【可補…】【取自…】的地方會變紅字，提醒你還沒補
+#    （其他【】例如【人資】會照常顯示，不會變紅）
+#  - gallery ＝ 點開專案時，像塔羅牌一樣展開的照片（建議 2～5 張，直式 2:3）
 #  - show: false ＝ 先藏起來不顯示；改成 show: true 就會出現
 #  - 照片欄位留空（寫成 photo: ""）就會顯示灰色佔位色塊
 #  - # 開頭的是註解（給你看的說明），網站上不會顯示
@@ -73,6 +75,13 @@ featured:
     title: 主導營業端訓練
     summary: 能力檢定、實體課程主持、專業單元授課，一條龍負責。
     tags: [訓練主導, 講師, 評量設計]
+    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
+      - image: images/training-1.jpg
+        caption: 能力檢定現場
+      - image: images/training-2.jpg
+        caption: 實體課程主持
+      - image: images/training-3.jpg
+        caption: 專業單元授課
     details:                                    # 點「看做法」後展開的內容
       - heading: 背景
         text: 門市銷售必須通過專業認證，包含影片技能檢定、實體課、筆試與補考，橫跨全台門市與多位講師。
@@ -92,6 +101,11 @@ featured:
     title: 照會守門員
     summary: 面試看不到的地方，由照會補足，幫用人主管把關最後一道關。
     tags: [招募, 錄用決策]
+    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
+      - image: images/reference-1.jpg
+        caption: 照會題綱示意圖
+      - image: images/reference-2.jpg
+        caption: 照會流程示意圖
     details:
       - heading: 背景
         text: 錄用前的工作照會沒有統一題綱，品質因人而異。
@@ -111,6 +125,13 @@ featured:
     title: 用人力數據找問題，自己做出解法
     summary: 從日常紀錄和月報發現門市招募的問題，並做出一個實際可用的招募網站。
     tags: [人力分析, 招募改善]
+    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
+      - image: images/recruit-1.jpg
+        caption: 招募網站首頁
+      - image: images/recruit-2.jpg
+        caption: 招募 QA 工具畫面
+      - image: images/recruit-3.jpg
+        caption: 人力報表示意圖
     details:
       - heading: 背景
         text: 近百間門市的人力狀況分散在各店，缺人的原因不容易看清楚。
@@ -280,6 +301,11 @@ projects:
     title: 校園招募
     oneline: 對接 25 所以上大專院校系所，從說明會到實習評分
     tags: [招募]
+    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
+      - image: images/campus-1.jpg
+        caption: 校園說明會
+      - image: images/campus-2.jpg
+        caption: 就業博覽會攤位
     details:
       - heading: 背景
         text: 門市需要穩定的新血；校園合作牽涉學校、科系老師、門市主管與學生多方。

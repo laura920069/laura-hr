@@ -71,6 +71,7 @@
 <p>{% include t.html x=f.summary %}</p>
 {% for tg in f.tags %}<span class="tag">{{ tg | escape }}</span>{% endfor %}<span class="more"></span></summary>
 <div class="detail">{% include details.html items=f.details %}</div>
+{% include deck.html items=f.gallery id=forloop.index %}
 </details></div>
 </article>
 {%- endif %}{% endfor %}
@@ -125,7 +126,8 @@
 <div class="projects">
 {%- for pj in c.projects %}{% if pj.show %}
 <details class="case reveal"><summary><div class="num">{{ pj.badge | escape }}</div><h3>{% include t.html x=pj.title %}</h3><p class="one">{% include t.html x=pj.oneline %}</p>{% for tg in pj.tags %}<span class="tag">{{ tg | escape }}</span>{% endfor %}<span class="more"></span></summary>
-<div class="detail cols">{% include details.html items=pj.details %}</div></details>
+<div class="detail cols">{% include details.html items=pj.details %}</div>
+{% capture pid %}p{{ forloop.index }}{% endcapture %}{% include deck.html items=pj.gallery id=pid %}</details>
 {%- endif %}{% endfor %}
 </div></div></section>
 {%- endif %}
