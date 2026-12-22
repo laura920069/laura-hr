@@ -135,7 +135,7 @@ videos:
     poster: images/video1.jpg      # 影片封面圖
     youtube: ""                    # 如果影片放在 YouTube，把影片 ID 貼在這裡（網址 watch?v= 後面那串），上面 file 就不會用到
     title: 門市招募網站 Demo
-    text: 【待補：一句話說明網站解決的問題】
+    text: 【因對於招募法規不熟悉導致的勞資爭議，透過訓練從源頭解決】
   - show: true
     file: videos/video2.mp4
     poster: images/video2.jpg
