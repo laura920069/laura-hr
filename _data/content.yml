@@ -30,30 +30,31 @@ hero:
   cover_photo: images/landscape.jpg             # 最上方的風景封面照（橫式）
   photo: images/portrait.jpg                    # 大頭照（直式）
   label: Personal Projects & Work Experience                 # 標題上方的小英文
-  title: 個人專案作品集 x 工作經歷                         # 大標題
-  subtitle: ｜熱愛學習新技能 • 始終對人抱持好奇心｜Passionate about learning new skills • Always curious about people
-  tagline: ｜從提供訓練解方➤到in-house 規劃兼執行｜從招募面試安排➤到照會深度把關｜完成
-  second_button: 看代表作                          # 第二顆按鈕，會跳到「三大代表作」
+  title: 專案作品 x 工作經歷                         # 大標題
+  subtitle: ｜熱愛學習新技能 • 始終對人抱持好奇心
+            ｜Stay curious & Keep moving forward
+  tagline: ｜提供訓練解方➤到in-house規劃執行｜招募面試安排➤到照會深度把關｜
+  second_button: 看看我的經歷                       # 第二顆按鈕，會跳到「三大代表作」
   highlights:                                   # 四個亮點數字（建議維持 4 個）
-    - number: 近 100 間
-      text: 門市訓練覆蓋：能力檢定、課程主持、專業講師
-    - number: 約 70 件
-      text: 錄用前結構化照會，為用人主管守門
+    - number: 100+
+      text: 門市訓練鋪展：  專業技能檢定、課程主講、訓後追蹤及成效分析
+    - number: 70+
+      text: 任用前結構化照會，當公司用人的守門員
     - number: 每月
       text: 門市人力報表分析，找出招募卡點
-    - number: 1 套
-      text: 自建門市招募網站，把問題變成工具
+    - number: 2套
+      text: AI工作日誌撰寫工具、門市招募QA工具，把需求落地 用最省力的方式解決
 
 
 # ---------- 2. 職涯快照（首屏下方的深色橫條） ----------
 snapshot:
-  - label: 現職
-    text: 零售業人資專員（2025/2 起，訓練＋招募）
-  - label: 經歷
-    text: 培訓與人資約 4 年【請確認】
-  - label: 學歷
-    text: 輔仁大學 臨床心理學系
-  - label: 語言
+  - label: 現職 Current Position
+    text: 人資專員HR Specialist ｜訓練＋招募 Recruitment & Training
+  - label: 經歷 Work Experience
+    text: 【人資】2年｜【培訓專案管理師】2年｜【英文幼教講師】0.5年｜【餐飲服務業】0.5年
+  - label: 學歷 Education
+    text: 輔仁大學 臨床心理學系 ｜ Department of Clinical Psychology, Fu Jen Catholic University
+  - label: 語言 Language Proficiency
     text: TOEIC 940
 
 
@@ -61,7 +62,7 @@ snapshot:
 featured_section:
   show: true
   label: 01 · Featured Work
-  heading: 三大代表作
+  heading: 作品/專案
 
 featured:
   - show: true
