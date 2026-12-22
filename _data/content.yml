@@ -29,10 +29,10 @@ site:
 hero:
   cover_photo: images/landscape.jpg             # 最上方的風景封面照（橫式）
   photo: images/portrait.jpg                    # 大頭照（直式）
-  label: Training & Recruitment                 # 標題上方的小英文
-  title: 教育訓練 × 招募錄用                        # 大標題
-  subtitle: 主導營業端訓練・照會守門・用人力數據找問題
-  tagline: 從找到人，到留住人、養成人
+  label: Personal Projects & Work Experience                 # 標題上方的小英文
+  title: 個人專案作品集 x 工作經歷                         # 大標題
+  subtitle: ｜熱愛學習新技能 • 始終對人抱持好奇心｜Passionate about learning new skills • Always curious about people
+  tagline: ｜從提供訓練解方➤到in-house 規劃兼執行｜從招募面試安排➤到照會深度把關｜完成
   second_button: 看代表作                          # 第二顆按鈕，會跳到「三大代表作」
   highlights:                                   # 四個亮點數字（建議維持 4 個）
     - number: 近 100 間
