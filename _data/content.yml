@@ -18,10 +18,10 @@
 # ---------- 全站設定 ----------
 site:
   name: Laura                                   # 左上角和頁尾的名字
-  page_title: Laura｜教育訓練 × 招募錄用            # 瀏覽器分頁上的標題
-  description: 零售業人資，負責教育訓練與招募錄用，專長營業端訓練、照會與門市人力分析。   # Google 搜尋結果下方的介紹
+  page_title: Laura｜個人專案作品集 x 工作經歷 ｜ Personal Projects & Work Experience  # 瀏覽器分頁上的標題
+  description: 我想透過這個網站跟大家分享我正在做的事情! I would like to share what I am doing with everyone   # Google 搜尋結果下方的介紹
   email: laura920069@gmail.com                  # 所有「發信聯絡」按鈕會寄到這裡（畫面上不顯示）
-  contact_button: 發信聯絡                        # 聯絡按鈕上的字
+  contact_button: contact me                        # 聯絡按鈕上的字
   footer: © 2026 Laura
 
 
