@@ -1,0 +1,33 @@
+{%- comment -%}
+  一張專案卡片（精選專案、工作之外共用）。內容在 content.yml 修改，一般維護不需要改這個檔案。
+  include 參數：pj＝專案資料，pn＝編號，pid＝塔羅牌圖集的代號
+{%- endcomment -%}
+{%- assign pj = include.pj -%}{%- assign pn = include.pn -%}
+{%- assign c = site.data.content -%}{%- assign u = c.ui -%}{%- assign L = page.lang | default: "zh" -%}
+{%- capture mail %}mailto:{{ c.site.email }}{% endcapture -%}
+<details class="proj reveal">
+<summary>
+<div class="pimg{% if pj.photo != "" %} has-img{% endif %}"{% if pj.photo != "" %} style="--img:url('{{ pj.photo | relative_url }}')"{% endif %}><span aria-hidden="true">{% if pn < 10 %}0{% endif %}{{ pn }}</span></div>
+<div class="ptxt">
+<h3>{% include tr.html o=pj.title %}</h3>
+<p class="psub">{% include tr.html o=pj.sub %}</p>
+<span class="more"><span class="o">{% include tr.html o=u.open %}</span><span class="c">{% include tr.html o=u.close %}</span></span>
+</div>
+</summary>
+<div class="pbody">
+{%- if pj.badge and pj.badge != "" %}{% capture bd %}{% include tr.html o=pj.badge %}{% endcapture %}{% assign bp = bd | split: "｜" %}{% if bp.size < 2 %}{% assign bp = bd | split: " | " %}{% endif %}
+<p class="badge"><b>{{ bp[0] }}</b>{% if bp[1] %}<span>{{ bp[1] }}</span>{% endif %}</p>
+{%- endif %}
+<ul class="hl">{% for pt in pj.points[L] %}<li>{% include tr.html o=pt %}</li>{% endfor %}</ul>
+{%- if pj.youtube and pj.youtube != "" %}
+<div class="pvideo"><iframe src="https://www.youtube-nocookie.com/embed/{{ pj.youtube }}?rel=0" title="video" loading="lazy" allowfullscreen></iframe></div>
+{%- elsif pj.video and pj.video != "" %}
+<div class="pvideo"><video controls preload="none" playsinline{% if pj.video_poster and pj.video_poster != "" %} poster="{{ pj.video_poster | relative_url }}"{% endif %}><source src="{{ pj.video | relative_url }}" type="video/mp4"></video></div>
+{%- endif %}
+{%- if pj.quotes and pj.quotes.size > 0 %}
+<div class="quotes">{% for q in pj.quotes %}<figure class="qt"><blockquote>{% include tr.html o=q.text %}</blockquote><figcaption>— {% include tr.html o=q.who %}</figcaption></figure>{% endfor %}</div>
+{%- endif %}
+{% include deck.html items=pj.gallery id=include.pid %}
+<a class="ask" href="{{ mail }}">{% include tr.html o=c.projects_section.more_text %}</a>
+</div>
+</details>

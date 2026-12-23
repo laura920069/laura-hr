@@ -14,17 +14,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% include tr.html o=c.site.page_title %}</title>
 <meta name="description" content="{% include tr.html o=c.site.description %}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% include tr.html o=c.site.page_title %}">
+<meta property="og:description" content="{% include tr.html o=c.site.description %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if c.site.share_image and c.site.share_image != "" %}<meta property="og:image" content="{{ c.site.share_image | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="alternate" hreflang="zh-Hant" href="{{ '/' | absolute_url }}">
 <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@700;800&family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body id="top" class="lang-{{ L }}">
 <header><div class="wrap"><nav>
 <a class="brand" href="#top">{{ c.site.name | escape }}</a>
 {% if c.projects_section.show %}<a class="sec" href="#projects">{% include tr.html o=u.nav_projects %}</a>{% endif %}
+{% if c.beyond_section.show %}<a class="sec" href="#beyond">{% include tr.html o=u.nav_beyond %}</a>{% endif %}
 {% if c.experience_section.show %}<a class="sec" href="#experience">{% include tr.html o=u.nav_experience %}</a>{% endif %}
 <a class="sec" href="#contact">{% include tr.html o=u.nav_contact %}</a>
 <details class="lang"><summary aria-label="{% include tr.html o=u.language %}">🌐 <span>{% if L == 'en' %}EN{% else %}中文{% endif %}</span></summary>
@@ -55,8 +63,9 @@
 <div class="intro-head">
 <div class="copy">
 <div class="label">{% include tr.html o=c.intro.label %}</div>
-<h1>{% include tr.html o=c.intro.title %}</h1>
+{% capture h1 %}{% include tr.html o=c.intro.title %}{% endcapture %}<h1>{{ h1 | replace: "× ", "× <wbr>" | replace: "× ", "× <wbr>" }}</h1>
 <p class="sub">{% include tr.html o=c.intro.subtitle %}</p>
+{% if c.intro.roles and c.intro.roles[L].size > 0 %}<p class="roles"><span class="rl">{% include tr.html o=c.intro.roles_label %}</span>{% for r in c.intro.roles[L] %}<span class="tag">{{ r | escape }}</span>{% endfor %}</p>{% endif %}
 <div class="btns">
 <a class="btn primary" href="{{ mail }}">{{ c.site.contact_button | escape }}</a>
 {% if c.projects_section.show %}<a class="btn" href="#projects">{% include tr.html o=c.intro.second_button %}</a>{% endif %}
@@ -70,39 +79,43 @@
 {% if c.projects_section.show -%}
 <!-- 3. 精選專案 -->
 <section id="projects" class="alt"><div class="wrap">
-<div class="label reveal">{% include tr.html o=c.projects_section.label %}</div><h2 class="reveal">{% include tr.html o=c.projects_section.heading %}</h2>
+{% include sechead.html s=c.projects_section %}
 <div class="pgrid">
 {%- assign pn = 0 -%}
-{%- for pj in c.projects %}{% if pj.show %}{% assign pn = pn | plus: 1 %}
-<details class="proj reveal">
-<summary>
-<div class="pimg"{% if pj.photo != "" %} style="--img:url('{{ pj.photo | relative_url }}')"{% endif %}><span aria-hidden="true">{% if pn < 10 %}0{% endif %}{{ pn }}</span></div>
-<div class="ptxt">
-<div class="pnum">{% if pn < 10 %}0{% endif %}{{ pn }}</div>
-<h3>{% include tr.html o=pj.title %}</h3>
-<p class="psub">{% include tr.html o=pj.sub %}</p>
-<span class="more"><span class="o">{% include tr.html o=u.open %}</span><span class="c">{% include tr.html o=u.close %}</span></span>
-</div>
-</summary>
-<div class="pbody">
-<ul class="hl">{% for pt in pj.points[L] %}<li>{% include tr.html o=pt %}</li>{% endfor %}</ul>
-{%- if pj.youtube and pj.youtube != "" %}
-<div class="pvideo"><iframe src="https://www.youtube-nocookie.com/embed/{{ pj.youtube }}?rel=0" title="video" loading="lazy" allowfullscreen></iframe></div>
-{%- elsif pj.video and pj.video != "" %}
-<div class="pvideo"><video controls preload="none" playsinline{% if pj.video_poster and pj.video_poster != "" %} poster="{{ pj.video_poster | relative_url }}"{% endif %}><source src="{{ pj.video | relative_url }}" type="video/mp4"></video></div>
-{%- endif %}
-{% capture pid %}p{{ forloop.index }}{% endcapture %}{% include deck.html items=pj.gallery id=pid %}
-<a class="ask" href="{{ mail }}">{% include tr.html o=c.projects_section.more_text %}</a>
-</div>
-</details>
+{%- for pj in c.projects %}{% if pj.show %}{% assign pn = pn | plus: 1 %}{% capture pid %}p{{ forloop.index }}{% endcapture %}
+{% include proj.html pj=pj pn=pn pid=pid %}
 {%- endif %}{% endfor %}
 </div></div></section>
 {%- endif %}
 
+{% if c.beyond_section.show -%}
+<!-- 4. 工作之外：自學剪輯時間軸＋其他作品 -->
+<section id="beyond" class="beyond"><div class="wrap">
+{% include sechead.html s=c.beyond_section %}
+<ol class="bt">
+{%- for b in c.beyond %}
+<li class="bt-item reveal">
+<div class="bt-media">{% if b.video and b.video != "" %}<video controls preload="none" playsinline{% if b.image != "" %} poster="{{ b.image | relative_url }}"{% endif %}><source src="{{ b.video | relative_url }}" type="video/mp4"></video>{% else %}<div class="bt-img" role="img" aria-label="{% include tr.html o=b.title %}"{% if b.image != "" %} style="--img:url('{{ b.image | relative_url }}')"{% endif %}></div>{% endif %}</div>
+<div class="bt-txt"><span class="bt-n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{% include tr.html o=b.title %}</h3><p>{% include tr.html o=b.text %}</p></div>
+</li>
+{%- endfor %}
+</ol>
+{% if c.beyond_section.tools %}<p class="bt-tools"><span>{% include tr.html o=c.beyond_section.tools_label %}</span>{% for t in c.beyond_section.tools %}<span class="tag">{{ t | escape }}</span>{% endfor %}</p>{% endif %}
+{%- if c.beyond_projects and c.beyond_projects.size > 0 %}
+<div class="pgrid bt-more">
+{%- assign bn = 0 -%}
+{%- for pj in c.beyond_projects %}{% if pj.show %}{% assign bn = bn | plus: 1 %}{% capture pid %}b{{ forloop.index }}{% endcapture %}
+{% include proj.html pj=pj pn=bn pid=pid %}
+{%- endif %}{% endfor %}
+</div>
+{%- endif %}
+</div></section>
+{%- endif %}
+
 {% if c.experience_section.show -%}
-<!-- 4. 經歷與學歷 -->
+<!-- 5. 經歷與學歷 -->
 <section id="experience"><div class="wrap">
-<div class="label reveal">{% include tr.html o=c.experience_section.label %}</div><h2 class="reveal">{% include tr.html o=c.experience_section.heading %}</h2>
+{% include sechead.html s=c.experience_section %}
 <div class="timeline">
 {%- for e in c.experience %}
 <details class="tl reveal"><summary><div class="when">{% include tr.html o=e.period %}</div><h3>{% include tr.html o=e.title %}</h3><p class="one">{% include tr.html o=e.oneline %}</p><span class="more"><span class="o">{% include tr.html o=u.more_detail %}</span><span class="c">{% include tr.html o=u.close %}</span></span></summary>
@@ -118,11 +131,12 @@
 </div></section>
 {%- endif %}
 
-<!-- 5. 聯絡 -->
+<!-- 6. 聯絡 -->
 <section id="contact" class="contact"><div class="wrap">
 <div class="label">{% include tr.html o=c.contact.label %}</div><h2>{% include tr.html o=c.contact.heading %}</h2>
 <p>{% include tr.html o=c.contact.text %}</p>
 <div class="btns"><a class="btn primary" href="{{ mail }}">{{ c.site.contact_button | escape }}</a></div>
+{% if c.contact.hours and c.contact.hours != "" %}<p class="hours"><span>{% include tr.html o=c.contact.hours_label %}</span>{% include tr.html o=c.contact.hours %}</p>{% endif %}
 </div></section>
 </main>
 <footer>{{ c.site.footer | escape }}</footer>

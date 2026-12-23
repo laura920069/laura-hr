@@ -20,7 +20,7 @@
 #  - 自我介紹裡寫 [[檔名]]，會在那個位置插入 images/icons/檔名.png 小圖示（例如 [[laptop]]）
 #  - gallery ＝ 點開專案時，像塔羅牌一樣展開的照片（建議 2～4 張，直式 2:3）
 #  - show: false ＝ 先藏起來不顯示；改成 show: true 就會出現
-#  - 照片欄位留空（寫成 photo: ""）就會顯示灰色佔位色塊
+#  - 照片欄位留空（寫成 photo: ""）就會顯示墨綠封面＋編號
 #  - # 開頭的是註解（給你看的說明），網站上不會顯示
 # ================================================================
 
@@ -29,19 +29,21 @@
 site:
   name: Laura                                   # 左上角和頁尾的名字
   page_title:                                   # 瀏覽器分頁上的標題
-    zh: Laura｜培訓規劃 × 數據分析 × 專案執行
-    en: Laura | Training Design × Data Analysis × Project Execution
+    zh: Laura｜培訓規劃 × 招募任用 × 專案執行
+    en: Laura | Training Design × Recruitment × Project Execution
   description:                                  # Google 搜尋結果下方的介紹
-    zh: Laura 的個人作品集：培訓規劃、數據分析與專案執行的實際案例。
-    en: Laura's portfolio of real projects in training design, data analysis and project execution.
+    zh: Laura 的個人作品集：培訓規劃、招募任用與專案執行的實際案例。
+    en: Laura's portfolio of real projects in training design, recruitment and project execution.
   email: laura920069@gmail.com                  # 所有「contact me」按鈕會寄到這裡（畫面上不顯示）
   contact_button: contact me                    # 聯絡按鈕上的字（中英文共用）
   footer: © 2026 Laura
+  share_image: images/og.jpg                    # 把網址貼到 LINE、Facebook 時顯示的預覽圖（橫式 1200×630）
 
 
 # ---------- 畫面上的固定小字（選單、按鈕） ----------
 ui:
   nav_projects: {zh: 專案, en: Projects}
+  nav_beyond: {zh: 工作之外, en: Beyond Work}
   nav_experience: {zh: 經歷, en: Experience}
   nav_contact: {zh: 聯絡, en: Contact}
   language: {zh: 語言, en: Language}
@@ -52,18 +54,18 @@ ui:
 
 
 # ---------- 1. 開場動畫（角色捧著筆電，往下滑就鑽進螢幕） ----------
-#  角色圖還沒做好之前，請保持 show: false，最上方會顯示原本的風景封面照
+#  show: false ＝ 關掉開場動畫，最上方改顯示風景封面照
 opening:
-  show: false
-  image: images/hero-avatar.png                 # 角色捧筆電的圖（橫式 4:3，寬 2400px 以上）
-  alt: {zh: Laura 的 3D 角色捧著筆電, en: A 3D character of Laura holding a laptop}
+  show: true
+  image: images/hero-avatar.jpg                 # 角色捧筆電的圖（橫式 4:3）
+  alt: {zh: Laura 捧著筆電, en: Laura holding a laptop}
   # 筆電螢幕在圖片裡的位置（從左上角算起，用整張圖寬高的百分比表示）
   # 換了角色圖之後，把圖傳給 Claude 幫你重新量
-  screen_x: 36%                                 # 螢幕左上角離圖片左邊多遠
-  screen_y: 50%                                 # 螢幕左上角離圖片上緣多遠
-  screen_w: 28%                                 # 螢幕寬度
-  screen_h: 23%                                 # 螢幕高度
-  zoom: 6                                       # 滑到底時放大幾倍（螢幕沒有蓋滿畫面就調大）
+  screen_x: 32%                                 # 螢幕左上角離圖片左邊多遠
+  screen_y: 62.4%                               # 螢幕左上角離圖片上緣多遠
+  screen_w: 36.2%                               # 螢幕寬度
+  screen_h: 25.2%                               # 螢幕高度
+  zoom: 7                                       # 滑到底時放大幾倍（螢幕沒有蓋滿畫面就調大）
   screen_text: {zh: 你好，我是 Laura, en: "Hi, I'm Laura"}   # 筆電螢幕上顯示的字
 
 cover_photo: images/landscape.jpg               # 開場動畫關閉時，最上方顯示的風景封面照（橫式）
@@ -74,12 +76,16 @@ intro:
   photo: images/portrait.jpg                    # 大頭照（直式 4:5）
   label: {zh: 個人作品集, en: Portfolio}          # 標題上方的小字
   title:                                        # 大標題
-    zh: 培訓規劃 × 數據分析 × 專案執行
-    en: Training Design × Data Analysis × Project Execution
+    zh: 培訓規劃 × 招募任用 × 專案執行
+    en: Training Design × Recruitment × Project Execution
   subtitle:                                     # 大標題下方的一句話
     zh: 4 年企業培訓與人資實務經驗，擅長流程優化、跨部門協作與數位工具應用
     en: 4 years in corporate training and HR, skilled in process improvement, cross-functional collaboration and digital tools
   second_button: {zh: 看看我的專案, en: See my projects}
+  roles_label: {zh: 適合職位, en: Open to}      # 標題下方的「適合職位」小標；不想顯示就把 roles 刪掉
+  roles:
+    zh: [教育訓練, 人資招募, 專案管理]
+    en: [Training & Development, HR & Recruitment, Project Management]
   # 下面這段會隨著往下滑，一個字一個字亮起來。建議中文 80～150 字
   # 用 | 開頭、下一行起每行空 6 格寫內容；空一行＝分段
   text:
@@ -96,13 +102,16 @@ intro:
 # ---------- 3. 精選專案（卡片只露出照片、大標題、小字；點開才看到亮點和更多照片） ----------
 projects_section:
   show: true
-  label: {zh: 01 · 精選專案, en: 01 · Selected Projects}
-  heading: {zh: 我做過的專案, en: What I've Built}
+  big: SELECTED|PROJECTS                         # 區塊的英文大標題（中英文頁共用）；「|」＝換行
+  heading: {zh: 我做過的專案, en: What I've Built}  # 大標題下方的副標
+  desc:                                          # 右側的一句說明（往下滑時從右邊滑進來）
+    zh: 每張卡片都是我實際做過的專案，點開就能看到亮點和更多照片。
+    en: Every card is a project I've actually worked on. Open one to see the highlights and photos.
   more_text: {zh: 完整的做法與過程，歡迎來信聊聊 →, en: "Want the full story? Let's talk →"}   # 每張卡片展開後最下面的一句話
 
 projects:
   - show: true
-    photo: images/training.jpg                  # 卡片大圖（橫式 4:3）
+    photo: images/training-1.jpg                # 卡片大圖（橫式 4:3）
     title: {zh: 門市銷售培訓與認證, en: Retail Sales Training & Certification}
     sub:
       zh: 涵蓋近 100 間門市｜新人訓練推薦度提升 9～14 個百分點
@@ -110,22 +119,26 @@ projects:
     points:                                     # 點開後的 3 個亮點
       zh:
         - 主導近 100 間門市的訓練，能把同一套標準帶到各地
-        - 接手主講後，推薦度提升 9～14 個百分點
+        - 主持每一梯線上新人訓，並主講服務與商品單元；接手後推薦度提升 9～14 個百分點
         - 流程寫成 SOP，換人也能接手
       en:
         - Led training for nearly 100 stores, bringing one standard to every location
-        - Raised the recommendation rate by 9–14 percentage points after taking over as lead trainer
+        - Host every online new-hire session and teach the service and product modules; recommendation up 9–14 percentage points since I took over
         - Documented the process as SOPs so anyone can take it over
-    gallery:                                    # 點開時像塔羅牌一樣展開的照片（直式 2:3）
-      - image: images/training-1.jpg
-        caption: {zh: 能力檢定現場, en: Skills assessment}
-      - image: images/training-2.jpg
-        caption: {zh: 實體課程主持, en: Hosting a classroom session}
-      - image: images/training-3.jpg
-        caption: {zh: 專業單元授課, en: Teaching a sales module}
+    badge:                                      # 點開後的大字標語；不需要就寫 ""
+      zh: 100%｜線上新人訓練學員推薦
+      en: "100% | of online new-hire trainees recommend it"
+    quotes:                                     # 點開後的回饋引言卡片（已去識別）；不需要就刪掉整段
+      - text: {zh: 主持人很熱情互動，讓我們學習到很多知識。, en: "The host was warm and interactive. We learned so much."}
+        who: {zh: 線上新人訓練學員，2026, en: "Online new-hire trainee, 2026"}
+      - text: {zh: 有了破冰技巧之後，讓我們更容易切入與顧客的互動。, en: "With the ice-breaking techniques, it's much easier to start conversations with customers."}
+        who: {zh: 線上新人訓練學員，2026, en: "Online new-hire trainee, 2026"}
+      - text: {zh: 遊戲答題很有趣。, en: The quiz games were fun.}
+        who: {zh: 線上新人訓練學員，2026, en: "Online new-hire trainee, 2026"}
+    gallery: []                                 # 點開時像塔羅牌一樣展開的照片（直式 2:3）；[] ＝ 不放
 
   - show: true
-    photo: images/reference.jpg
+    photo: ""                                   # 留空＝顯示墨綠封面＋編號
     title: {zh: 結構化人才評估, en: Structured Candidate Assessment}
     sub:
       zh: 累計約 70 件錄用前照會｜一年成長約 2.5 倍
@@ -139,40 +152,33 @@ projects:
         - About 70 pre-hire reference checks that fill the gaps an interview leaves
         - A shared question guide and scoring, so hiring decisions rest on evidence
         - Handled about 2.5× more checks within one year
-    gallery:
-      - image: images/reference-1.jpg
-        caption: {zh: 照會題綱示意圖, en: Question guide (illustration)}
-      - image: images/reference-2.jpg
-        caption: {zh: 照會流程示意圖, en: Process flow (illustration)}
+    gallery: []
 
   - show: true
-    photo: images/recruit-site.jpg
-    title: {zh: 人力數據分析與招募網站建置, en: Workforce Analytics & Recruiting Website}
+    photo: images/video1.jpg
+    title: {zh: 招募流程優化與網站建置, en: Recruiting Process Improvement & Website}
     sub:
-      zh: 每月門市人力報表｜自建招募網站與 AI 工具
-      en: Monthly store staffing reports | Self-built recruiting website and AI tools
+      zh: 從門市人力報表找出招募卡點｜自建招募網站與 AI 工具
+      en: Finding hiring bottlenecks in store staffing reports | Self-built recruiting website and AI tools
     points:
       zh:
-        - 每月分析門市人力，找出卡點
-        - 自己做出可用的網站，不只提建議
+        - 每月整理門市人力報表，找出招募卡點
+        - 自己做出可用的招募網站，不只提建議
         - 做出 AI 工作日誌和 QA 工具，節省重複工作
       en:
-        - Analyze store staffing every month to find the bottlenecks
-        - Built a working website myself instead of stopping at recommendations
+        - Review store staffing reports every month to find hiring bottlenecks
+        - Built a working recruiting website myself instead of stopping at recommendations
         - Created an AI work-log writer and a QA tool to cut repetitive work
     video: videos/video1.mp4                    # 點開後顯示的影片；沒有影片就寫 ""
     video_poster: images/video1.jpg             # 影片封面圖
     youtube: ""                                 # 影片放在 YouTube 的話，貼影片 ID（網址 watch?v= 後面那串），上面 video 就不會用到
-    gallery:
-      - image: images/recruit-1.jpg
-        caption: {zh: 招募網站首頁, en: Recruiting website home page}
-      - image: images/recruit-2.jpg
-        caption: {zh: 招募 QA 工具畫面, en: Recruiting QA tool}
-      - image: images/recruit-3.jpg
-        caption: {zh: 人力報表示意圖, en: Staffing report (illustration)}
+    quotes:
+      - text: {zh: 妳好厲害喔，寫得超好的！辛苦妳了，非常謝謝。, en: "You're amazing, it's beautifully written! Thank you so much for your hard work."}
+        who: {zh: 門市店長，回饋我撰寫的徵才貼文, en: "Store manager, on a job post I wrote"}
+    gallery: []
 
   - show: true
-    photo: images/probation.jpg
+    photo: images/probation.jpg                 # 關鍵架構圖（Claude 畫的，不含任何表單內容）
     title: {zh: 試用期評核制度建立, en: Probation Review System}
     sub:
       zh: 8 份標準表單｜第 30、60、80 天三階段評核
@@ -186,11 +192,7 @@ projects:
         - Co-developed 8 forms with my manager and colleagues, and run the process
         - Moved from last-minute checks to reviews on day 30, 60 and 80
         - Improvement plans start within 3 working days when goals are missed
-    gallery:
-      - image: images/probation-1.jpg
-        caption: {zh: 三階段評核時間軸（示意圖）, en: Three-stage timeline (illustration)}
-      - image: images/probation-2.jpg
-        caption: {zh: KPI 目標單範本（示意圖）, en: KPI goal sheet (illustration)}
+    gallery: []
 
   - show: true
     photo: images/campus.jpg
@@ -209,10 +211,47 @@ projects:
         - Built a LINE bot to stay in touch with students
     gallery:
       - image: images/campus-1.jpg
-        caption: {zh: 校園說明會, en: Campus info session}
+        caption: {zh: 校園講座, en: Campus talk}
+      - image: images/campus-3.jpg
+        caption: {zh: 講座互動, en: Talking with students}
       - image: images/campus-2.jpg
-        caption: {zh: 就業博覽會攤位, en: Job fair booth}
+        caption: {zh: 就業博覽會面談, en: Interviews at a job fair}
 
+
+# ---------- 4. 工作之外（自學剪輯的歷程，深色區塊） ----------
+beyond_section:
+  show: true
+  big: BEYOND|WORK
+  heading: {zh: 工作之外, en: Beyond Work}
+  desc:
+    zh: 下班後，我自學剪輯，從手動剪片走到自己打造剪片工具。
+    en: After work, I taught myself video editing, from cutting by hand to building my own editing tool.
+  tools_label: {zh: 使用工具, en: Tools}
+  tools: [Premiere Pro, Claude]
+
+# 時間軸的每一站：image＝圖片（16:9）；video＝影片檔（有影片就會顯示播放器，image 當封面）
+beyond:
+  - title: {zh: 講師宣傳影片, en: Trainer Promo Videos}
+    text:
+      zh: 在企業管理顧問公司時期，開始幫講師剪輯宣傳影片。（影片不公開，此為示意圖）
+      en: At the consulting firm, I started editing promo videos for our trainers. (Not public; illustration shown.)
+    image: images/beyond-1.jpg
+    video: ""
+  - title: {zh: Podcast 片段, en: Podcast Clip}
+    text:
+      zh: 剪輯娛樂性質的 podcast 片段。
+      en: Editing a just-for-fun podcast clip.
+    image: images/podcast.jpg
+    video: videos/podcast.mp4
+  - title: {zh: 打造自動剪片小工具, en: Building My Own Editing Tool}
+    text:
+      zh: 用 Claude 打造自動剪片小工具，完成的第一支影片。
+      en: The first video made with an auto-editing tool I built with Claude.
+    image: images/travel-1.jpg
+    video: videos/travel-1.mp4
+
+# 工作之外的其他作品（卡片，點開看亮點）
+beyond_projects:
   - show: true
     photo: images/kb-demo.jpg
     title: {zh: 個人知識庫網站, en: Personal Knowledge Base}
@@ -235,11 +274,14 @@ projects:
         caption: {zh: 概念卡與關係圖譜（示意畫面）, en: Concept cards and graph (demo)}
 
 
-# ---------- 4. 經歷與學歷 ----------
+# ---------- 5. 經歷與學歷 ----------
 experience_section:
   show: true
-  label: {zh: 02 · 經歷, en: 02 · Experience}
+  big: EXPERIENCE|& EDUCATION
   heading: {zh: 經歷與學歷, en: Experience & Education}
+  desc:
+    zh: 從幼教、企業培訓到零售人資，點開每一段看工作細節。
+    en: From preschool teaching and corporate training to retail HR. Open each role for details.
 
 experience:
   - period: {zh: 2025/2 – 至今, en: Feb 2025 – Present}
@@ -250,7 +292,7 @@ experience:
     points:
       zh:
         - 主導營業端訓練：能力檢定、實體課程主持、專業單元授課講師；重建題庫並改版技能檢定回饋
-        - 線上新人訓練主講，接手後推薦度提升 9～14 個百分點
+        - 主持每一梯線上新人訓練，並主講服務與商品單元；接手後推薦度提升 9～14 個百分點
         - 建立照會題綱，累計約 70 件錄用前照會，照會量一年成長約 2.5 倍
         - 每月製作門市人力報表，找出招募卡點並自建門市招募網站
         - 支援總處、門市、校園三條招募線，對接 25 所以上大專院校系所
@@ -260,7 +302,7 @@ experience:
         - 進行中：主導商圈經營分析課程的內講化
       en:
         - "Lead store-side training: skills assessments, classroom sessions and sales modules; rebuilt the test bank and redesigned assessment feedback"
-        - Lead trainer for online new-hire training; recommendation rate up 9–14 percentage points after I took over
+        - Host every online new-hire training session and teach the service and product modules; recommendation rate up 9–14 percentage points since I took over
         - Built a reference-check question guide; about 70 checks completed, with volume up about 2.5× in one year
         - Produce monthly store staffing reports, find hiring bottlenecks, and built a store recruiting website
         - Support head-office, store and campus hiring; partnered with 25+ university departments
@@ -311,12 +353,14 @@ education:
 
 tools_label: {zh: 工具, en: Tools}
 tools:
-  zh: [Excel, Microsoft Teams, SharePoint, SurveyCake, 威力導演, LINE 機器人, 104／1111／1HR, 生成式 AI]
-  en: [Excel, Microsoft Teams, SharePoint, SurveyCake, PowerDirector, LINE bot, 104 / 1111 / 1HR job boards, Generative AI]
+  zh: [Excel, Microsoft Teams, SharePoint, SurveyCake, Premiere Pro, 威力導演, LINE 機器人, 104／1111／1HR, 生成式 AI]
+  en: [Excel, Microsoft Teams, SharePoint, SurveyCake, Premiere Pro, PowerDirector, LINE bot, 104 / 1111 / 1HR job boards, Generative AI]
 
 
-# ---------- 5. 聯絡 ----------
+# ---------- 6. 聯絡 ----------
 contact:
-  label: {zh: 03 · 聯絡, en: 03 · Contact}
+  label: {zh: 聯絡, en: Contact}
   heading: {zh: 歡迎交流, en: "Let's Talk"}
   text: {zh: 對我的經驗有興趣，歡迎來信聊聊。, en: "Interested in my work? I'd love to hear from you."}
+  hours_label: {zh: 方便聯絡的時間, en: Contact Hours}   # 聯絡按鈕下方的小字；不想顯示就把 hours 寫成 ""
+  hours: {zh: 平日 19:00～21:00, en: Mon. to Fri. 7pm - 9pm}

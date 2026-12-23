@@ -87,19 +87,22 @@
 | 網站上看到的 | content.yml 裡的位置 | 照片 |
 |---|---|---|
 | 上方選單、按鈕上的小字 | `ui:` | — |
-| ① 開場動畫（角色捧筆電） | `opening:` | `hero-avatar.png` |
+| 分享到 LINE／FB 的預覽圖 | `site: share_image:` | `og.jpg` |
+| ① 開場動畫（角色捧筆電） | `opening:` | `hero-avatar.jpg` |
 | ① 開場動畫關閉時的風景封面 | `cover_photo:` | `landscape.jpg` |
 | ② 大標題、自我介紹 | `intro:` | `portrait.jpg` |
-| ③ 6 個精選專案 | `projects:` | 見下方照片清單 |
-| ④ 經歷、學歷、工具 | `experience:`、`education:`、`tools:` | — |
-| ⑤ 聯絡 | `contact:` | — |
+| ② 適合職位（標題下方小標籤） | `intro: roles:` | — |
+| ③ 5 個精選專案 | `projects:` | 見下方照片清單 |
+| ④ 工作之外（深色區塊：剪輯時間軸＋知識庫） | `beyond_section:`、`beyond:`、`beyond_projects:` | `beyond-1.jpg`、`podcast.jpg`、`travel-1.jpg`、`kb-demo*.jpg` |
+| ⑤ 經歷、學歷、工具 | `experience:`、`education:`、`tools:` | — |
+| ⑥ 聯絡 | `contact:` | — |
 
 ### 1. 開場動畫（角色捧筆電 → 往下滑鑽進螢幕）
-- **還沒有角色圖時保持 `show: false`**，最上方會顯示風景封面照。
-- 角色圖做好後：
-  1. 圖片命名為 `hero-avatar.png`，上傳到 `images` 資料夾。
+- 目前已開啟（`show: true`），角色圖是 `hero-avatar.jpg`。改成 `show: false` 會改顯示風景封面照。
+- 換新的角色圖時：
+  1. 圖片命名為 `hero-avatar.jpg`，上傳到 `images` 資料夾。
   2. 把圖傳給 Claude，請它量「筆電螢幕在圖裡的位置」，把結果填進 `screen_x`、`screen_y`、`screen_w`、`screen_h`。
-  3. 把 `opening:` 下面的 `show: false` 改成 `show: true`。
+  3. 新圖的底色和舊圖不同時，請 Claude 改 `assets/style.css` 裡的 `--opbg`，畫面才不會出現色塊邊框。
 - 滑到底時螢幕沒有蓋滿整個畫面，就把 `zoom` 調大（例如 6 → 8）。
 - 筆電螢幕上顯示的字在 `screen_text`。
 - 角色圖的生成提示詞（貼到 ChatGPT，並附上一張你的正面照）：
@@ -121,6 +124,15 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 - 每張卡片只露出：大圖（`photo`）、大標題（`title`）、小字（`sub`）。
 - 點開才看到：3 個亮點（`points`）、塔羅牌照片（`gallery`）、影片（`video`，只有專案 3 有）。
 - 每張卡片展開後最下面那句「歡迎來信聊聊」在 `projects_section: more_text:`。
+- `badge:`＝點開後的大字標語，用「｜」分成大字和小字（例如 `100%｜線上新人訓練學員推薦`）。不需要就寫 `""`。
+- `quotes:`＝點開後的回饋引言卡片，每則有 `text`（引言）和 `who`（署名）。只放去識別過的句子，不寫姓名、梯次、人數。
+- `gallery: []`＝這張卡片不放塔羅牌照片。
+
+### 3-1. 工作之外（深色區塊）
+- `beyond:` 是剪輯時間軸，每一站有 `title`、`text`、`image`（16:9 封面）、`video`（影片檔，沒有就寫 `""`，會改顯示 image）。
+- 想加第 4 支影片：複製一整站（從 `- title:` 到 `video:`），貼在最後再改內容，影片放進 `videos` 資料夾。
+- `beyond_section: tools:` 是「使用工具」標籤。
+- `beyond_projects:` 是下方的作品卡片（目前是個人知識庫 demo），寫法和精選專案一樣。
 
 ### 4. 換照片
 1. 準備照片，**用英文小寫和連字號命名**，例如 `training-1.jpg`（不要用中文檔名、不要有空格）。
@@ -128,7 +140,8 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 3. 檔名和 content.yml 裡寫的一樣，網站就會自動換上；**同名上傳會直接覆蓋舊照片**。
 4. 照片建議寬度 1600px 以內、每張 500KB 以內，網站開起來比較快。
 5. 照片還沒上傳的地方，卡片會顯示墨綠色封面和編號、塔羅牌會顯示牌面圖案，不會破圖。照片一上傳就會自動蓋上去。
-6. 照會、人力報表、試用期評核、個人知識庫的圖是用虛構資料畫的示意圖，已經放在 `images` 裡。
+6. 試用期的關鍵架構圖（`probation.jpg`）、工作之外第 1 站的圖（`beyond-1.jpg`）、個人知識庫的畫面（`kb-demo*.jpg`）是 Claude 畫的，不含任何內部資料。
+7. 有其他人或公司資訊的照片，先傳給 Claude 用可愛貼紙遮住再上傳（原檔不要進 repo）。
 
 | 用途 | 比例 | 建議尺寸 |
 |---|---|---|
@@ -136,10 +149,13 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 | 塔羅牌照片（`gallery`） | 直式 2:3 | 800 × 1200 |
 | 大頭照 | 直式 4:5 | 800 × 1000 |
 | 風景封面 | 橫式 | 寬 2000 |
-| 開場角色圖 | 橫式 4:3、PNG | 2400 × 1800 |
+| 開場角色圖 | 橫式 4:3 | 1448 × 1086 以上 |
+| 工作之外時間軸圖 | 橫式 16:9 | 1600 × 900 |
 
 ### 5. 換影片
-- 影片放在專案 3（`video: videos/video1.mp4`，封面 `video_poster`）。
+- 專案 3 的影片：`video: videos/video1.mp4`，封面 `video_poster`。
+- 工作之外的影片：`videos/podcast.mp4`、`videos/travel-1.mp4`。
+- GitHub 網頁上傳單檔上限 25MB。影片太大先傳給 Claude 壓縮（轉成 H.264 MP4，Windows 的 Chrome 才播得出來）。
 - 影片超過 100MB，或想放 YouTube：把影片 ID 貼在 `youtube: ""` 的引號裡，網站就改播 YouTube。
 
 ### 6. 新增、刪除、隱藏、調整順序
@@ -213,4 +229,5 @@ repo 和網站都是**公開**的，每次上傳前看一下：
 |---|---|
 | 2026-12-21 | 第一版：網站改成「content.yml＋版型」結構，可以不改程式碼更新內容 |
 | 2026-12-22 | 新增塔羅牌照片展開（gallery）；紅字只標待補類提醒；修正手機版大頭照太小 |
+| 2026-12-24 | v3：大標改「培訓規劃 × 招募任用 × 專案執行」、弱化數據分析；內文改思源宋體（標題預留流線形）；開場動畫啟用；新增「工作之外」剪輯時間軸，個人知識庫移入；學員回饋＋100% 推薦、店長回饋；適合職位；照片換成貼紙遮蔽版；試用期改放關鍵架構圖；分享預覽圖、favicon；拿掉照會示意圖與重複編號 |
 | 2026-12-23 | 改版：中英雙語＋語言選單；精簡成 5 個區塊（開場動畫、自我介紹、6 個精選專案、經歷與學歷、聯絡）；專案卡片只露出照片和標題，點開看亮點；個人知識庫改成示意畫面 |

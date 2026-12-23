@@ -1,0 +1,13 @@
+{%- comment -%}
+  區塊大標題：英文大字（往右滑入）＋圓點（滾進來）＋中文副標＋右側說明（往左滑入）。
+  文字在 content.yml 各區塊的 big、heading、desc 修改。一般維護不需要改這個檔案。
+{%- endcomment -%}
+{%- assign sec = include.s -%}
+<div class="sh">
+<div class="sh-l">
+<span class="sh-dot" aria-hidden="true"></span>
+<div class="sh-big" aria-hidden="true">{{ sec.big | escape | replace: "|", "<br>" }}</div>
+<h2 class="sh-sub">/ {% include tr.html o=sec.heading %}</h2>
+</div>
+{%- if sec.desc %}<p class="sh-desc">{% include tr.html o=sec.desc %}</p>{% endif %}
+</div>
