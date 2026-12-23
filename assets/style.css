@@ -1,8 +1,10 @@
 /* 網站外觀設定（顏色、排版、動畫）。一般維護不需要改這個檔案。 */
+/* 思源宋體：網站自帶一份（只含網站用到的字，手機也一定載得到）；之後新增的字會自動改用 Google 字型 */
+@font-face{font-family:"Laura Serif";src:url("fonts/laura-serif.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
 :root{--ph:repeating-linear-gradient(45deg,#e6e1d7,#e6e1d7 12px,#efebe3 12px,#efebe3 24px);--none:linear-gradient(transparent,transparent);--ink:#18222d;--muted:#5b6674;--line:#e3dfd6;--bg:#f8f6f1;--bg2:#eef2ef;--card:#fff;--accent:#1f5a4f;--accent2:#c98a3d;--soft:#e2eeea;--warn:#b0563b;--dark:#14211f;
   --serif:"Instrument Serif","Noto Serif TC","PMingLiU",serif;
   /* 字體：內文思源宋體；標題預留「02流線形」（字體檔放進 assets/fonts/ 後啟用），沒有時用思源宋體；按鈕、選單、日期等小字用黑體 */
-  --body:"Noto Serif TC","PMingLiU",serif;--head:"Ryusenkei","Noto Serif TC","PMingLiU",serif;--sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+  --body:"Laura Serif","Noto Serif TC","PMingLiU",serif;--head:"Ryusenkei","Laura Serif","Noto Serif TC","PMingLiU",serif;--sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.8}
 h1,h2,h3,.sh-sub{font-family:var(--head)}
@@ -50,14 +52,17 @@ details[open]>summary .more .c{display:inline}
 .btn.primary{background:var(--accent);color:#fff}
 
 /* 1. 開場動畫：角色捧筆電 → 往下滑鑽進螢幕 */
-.opening{--opbg:#fdf8ed;position:relative;height:170vh;padding:0;background:var(--opbg);view-timeline-name:--op}
+.opening{--opbg:#f8f6f1;position:relative;height:170vh;padding:0;background:var(--opbg);view-timeline-name:--op}
 /* --opbg＝角色圖的底色；換角色圖時改成新圖的底色，畫面才不會出現色塊邊框 */
 .op-sticky{position:sticky;top:62px;height:calc(100vh - 62px);overflow:hidden;background:var(--opbg);z-index:2}
 .opening+.intro{position:relative;z-index:1}
+/* 角色後面的背景照：淡化＋微模糊，讓角色跳出來 */
+.op-bg{position:absolute;inset:-20px;background:var(--img,var(--none)) center/cover no-repeat;filter:blur(3px) saturate(.9);opacity:.55}
+.op-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(248,246,241,.25),rgba(248,246,241,.65) 75%,var(--bg))}
 .op-scene{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(92vw,calc((100vh - 62px - 90px) * 4 / 3));aspect-ratio:4/3;transform-origin:calc(var(--sx) + var(--sw) / 2) calc(var(--sy) + var(--sh) / 2)}
-.op-scene img{display:block;width:100%;height:100%;object-fit:contain}
+.op-scene img{display:block;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);mask-image:linear-gradient(to bottom,#000 86%,transparent)}
 .op-screen{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);height:var(--sh);background:#fdf5e3;border-radius:4px;display:grid;place-items:center;text-align:center;overflow:hidden}
-.op-screen span{font-family:var(--serif);font-style:italic;font-size:clamp(11px,1.7vw,24px);color:var(--accent);padding:0 6%}
+.op-screen span{font-family:var(--body);font-weight:500;font-size:clamp(11px,1.7vw,24px);color:var(--accent);padding:0 6%}
 .op-hint{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:14px;letter-spacing:.15em;color:var(--muted)}
 .op-fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
 
@@ -73,11 +78,10 @@ details[open]>summary .more .c{display:inline}
 .sub{font-size:18px;color:var(--muted);margin:0 0 26px}
 .photo{margin-top:-200px;position:relative;z-index:2;border:6px solid var(--bg);aspect-ratio:4/5;border-radius:24px;background:var(--img,var(--none)) center/cover no-repeat,linear-gradient(150deg,#cfdcd6,#e9e2d4);box-shadow:0 30px 60px -30px rgba(20,33,31,.45)}
 .no-cover{padding-top:40px}.no-cover .photo{margin-top:0}
-.glow{max-width:900px;margin:90px auto 0;font-size:clamp(23px,2.9vw,38px);line-height:1.6;font-weight:500;color:var(--ink);view-timeline-name:--glow}
-.lang-en .glow{line-height:1.45}
-.glow em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--accent)}
-.lang-en .glow em{font-size:1.08em}
-.glow .pb{display:block;height:.7em}
+.glow{max-width:820px;margin:80px auto 0;font-family:var(--body);font-size:clamp(18px,1.7vw,22px);line-height:2;font-weight:500;letter-spacing:.03em;color:var(--ink);view-timeline-name:--glow}
+.lang-en .glow{line-height:1.85;letter-spacing:0}
+.glow em{font-family:inherit;font-style:normal;font-weight:700;color:var(--accent)}
+.glow .pb{display:block;height:1em}
 .glow .ic{height:1.1em;width:auto;vertical-align:-.18em;margin:0 .1em}
 
 /* 區塊大標題：英文大字往右滑入、圓點滾進來、右側說明往左滑入 */
@@ -153,6 +157,19 @@ section{overflow-x:clip}
 .beyond .pbody{border-top-color:#2c403b}
 .beyond .hl li{background:#14211f;color:#e8efec}
 
+/* 工作之外：浮動剪影（滑進區塊時從右邊冒出來，離開時再縮回去） */
+.beyond{position:relative}
+.float-me{position:absolute;inset:0;pointer-events:none;z-index:0}
+.beyond .wrap{position:relative;z-index:1}
+.float-me img{position:sticky;top:calc(100vh - min(30vw,300px) - 30px);display:block;margin-left:auto;margin-right:-10px;width:min(26vw,300px);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+@supports (animation-timeline: view()){
+  .beyond{view-timeline-name:--bey}
+  .float-me img{animation:bob 5s ease-in-out infinite,peek linear both;animation-timeline:auto,--bey;animation-range:normal,entry 30% exit 70%}
+  @keyframes peek{0%{transform:translateX(110%) rotate(8deg);opacity:0}18%{transform:translateX(0) rotate(-3deg);opacity:1}82%{transform:translateX(0) rotate(-3deg);opacity:1}100%{transform:translateX(110%) rotate(8deg);opacity:0}}
+}
+@media(max-width:880px){.float-me img{width:120px;top:calc(100vh - 150px);margin-right:-14px}}
+
 /* 5. 經歷時間軸＋學歷 */
 .timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:30px}
 .tl{position:relative;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 24px}
@@ -220,7 +237,7 @@ footer{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
   .photo{width:220px;max-width:60vw;order:-1;margin:-120px auto 0}
   .no-cover .photo{margin-top:10px}
   .intro .copy{padding-top:8px}
-  .glow{margin-top:60px}
+  .glow{margin-top:56px;font-size:17px;line-height:1.95}
   /* 手機：專案卡片改成左圖右文的橫條，6 張不會拉太長 */
   .pgrid{gap:14px}
   .proj summary,.proj[open] summary{display:grid;grid-template-columns:36% 1fr;align-items:stretch}

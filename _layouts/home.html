@@ -46,6 +46,7 @@
 <!-- 1. 開場動畫：角色捧著筆電，往下滑鑽進螢幕 -->
 <section class="opening" style="--sx:{{ c.opening.screen_x }};--sy:{{ c.opening.screen_y }};--sw:{{ c.opening.screen_w }};--sh:{{ c.opening.screen_h }};--zoom:{{ c.opening.zoom }}">
 <div class="op-sticky">
+{% if c.opening.background and c.opening.background != "" %}<div class="op-bg" aria-hidden="true" style="--img:url('{{ c.opening.background | relative_url }}')"></div>{% endif %}
 <div class="op-scene">
 <img src="{{ c.opening.image | relative_url }}" alt="{% include tr.html o=c.opening.alt %}">
 <div class="op-screen"><span>{% include tr.html o=c.opening.screen_text %}</span></div>
@@ -90,7 +91,9 @@
 
 {% if c.beyond_section.show -%}
 <!-- 4. 工作之外：自學剪輯時間軸＋其他作品 -->
-<section id="beyond" class="beyond"><div class="wrap">
+<section id="beyond" class="beyond">
+{% if c.beyond_section.float_image and c.beyond_section.float_image != "" %}<div class="float-me" aria-hidden="true"><img src="{{ c.beyond_section.float_image | relative_url }}" alt="" loading="lazy"></div>{% endif %}
+<div class="wrap">
 {% include sechead.html s=c.beyond_section %}
 <ol class="bt">
 {%- for b in c.beyond %}

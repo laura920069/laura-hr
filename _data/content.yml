@@ -57,7 +57,8 @@ ui:
 #  show: false ＝ 關掉開場動畫，最上方改顯示風景封面照
 opening:
   show: true
-  image: images/hero-avatar.jpg                 # 角色捧筆電的圖（橫式 4:3）
+  image: images/hero-avatar.webp                # 角色捧筆電的圖（橫式 4:3，去背）
+  background: images/landscape.jpg              # 角色後面的背景照（橫式）；不要背景就寫 ""
   alt: {zh: Laura 捧著筆電, en: Laura holding a laptop}
   # 筆電螢幕在圖片裡的位置（從左上角算起，用整張圖寬高的百分比表示）
   # 換了角色圖之後，把圖傳給 Claude 幫你重新量
@@ -68,7 +69,7 @@ opening:
   zoom: 7                                       # 滑到底時放大幾倍（螢幕沒有蓋滿畫面就調大）
   screen_text: {zh: 你好，我是 Laura, en: "Hi, I'm Laura"}   # 筆電螢幕上顯示的字
 
-cover_photo: images/landscape.jpg               # 開場動畫關閉時，最上方顯示的風景封面照（橫式）
+cover_photo: images/landscape.jpg               # 開場動畫關閉時，最上方顯示的封面照（橫式）
 
 
 # ---------- 2. 自我介紹 ----------
@@ -118,12 +119,12 @@ projects:
       en: Nearly 100 stores | New-hire training recommendation up 9–14 percentage points
     points:                                     # 點開後的 3 個亮點
       zh:
-        - 主導近 100 間門市的訓練，能把同一套標準帶到各地
-        - 主持每一梯線上新人訓，並主講服務與商品單元；接手後推薦度提升 9～14 個百分點
+        - 支援近 100 間門市的訓練與認證，讓各地有一致的標準
+        - 主導線上新人訓，主持每一梯並主講服務與商品單元；接手後推薦度提升 9～14 個百分點
         - 流程寫成 SOP，換人也能接手
       en:
-        - Led training for nearly 100 stores, bringing one standard to every location
-        - Host every online new-hire session and teach the service and product modules; recommendation up 9–14 percentage points since I took over
+        - Support training and certification for nearly 100 stores, keeping one standard everywhere
+        - Lead online new-hire training, hosting every session and teaching the service and product modules; recommendation up 9–14 percentage points since I took over
         - Documented the process as SOPs so anyone can take it over
     badge:                                      # 點開後的大字標語；不需要就寫 ""
       zh: 100%｜線上新人訓練學員推薦
@@ -135,7 +136,13 @@ projects:
         who: {zh: 線上新人訓練學員，2026, en: "Online new-hire trainee, 2026"}
       - text: {zh: 遊戲答題很有趣。, en: The quiz games were fun.}
         who: {zh: 線上新人訓練學員，2026, en: "Online new-hire trainee, 2026"}
-    gallery: []                                 # 點開時像塔羅牌一樣展開的照片（直式 2:3）；[] ＝ 不放
+    gallery:                                    # 點開時像塔羅牌一樣展開的照片（直式 2:3）；[] ＝ 不放
+      - image: images/training-2.jpg
+        caption: {zh: 教材設計：非暴力溝通, en: "Course design: nonviolent communication"}
+      - image: images/training-3.jpg
+        caption: {zh: 教材設計：變革怎麼發生, en: "Course design: how change happens"}
+      - image: images/training-4.jpg
+        caption: {zh: 課堂互動遊戲, en: Classroom quiz game}
 
   - show: true
     photo: ""                                   # 留空＝顯示墨綠封面＋編號
@@ -204,11 +211,11 @@ projects:
       zh:
         - 對接 25 所以上大專院校系所
         - 協調學校、主管和學生三方
-        - 自製 LINE 機器人維持聯繫
+        - 經營說明會、就業博覽會到實習管理
       en:
         - Partnered with 25+ university departments
         - Coordinated schools, store managers and students
-        - Built a LINE bot to stay in touch with students
+        - Run info sessions, job fairs and internship programs
     gallery:
       - image: images/campus-1.jpg
         caption: {zh: 校園講座, en: Campus talk}
@@ -228,6 +235,7 @@ beyond_section:
     en: After work, I taught myself video editing, from cutting by hand to building my own editing tool.
   tools_label: {zh: 使用工具, en: Tools}
   tools: [Premiere Pro, Claude]
+  float_image: images/float-me.webp             # 滑到這區時從右邊冒出來的去背人像；不要就寫 ""
 
 # 時間軸的每一站：文字在上、影片在下。video＝影片檔，image＝影片封面（16:9）；兩個都留空＝只顯示文字
 beyond:
@@ -260,11 +268,11 @@ beyond_projects:
       en: 4 knowledge areas | Sources, concept cards and a knowledge graph (demo)
     points:
       zh:
-        - 每天整理 4 個領域的重點
+        - 每天自動整理 4 個領域的重點，用 LINE 機器人推播
         - 標示來源與可信度
         - 用概念卡和圖譜串起知識
       en:
-        - Summarizes key points in 4 areas every day
+        - Automatically summarizes 4 areas every day and pushes them through a LINE bot
         - Every note lists its source and credibility
         - Concept cards and a graph connect what I learn
     gallery:
@@ -285,31 +293,29 @@ experience_section:
 
 experience:
   - period: {zh: 2025/2 – 至今, en: Feb 2025 – Present}
-    title: {zh: 人資專員｜連鎖鞋類零售品牌, en: HR Specialist | Retail footwear chain}
+    title: {zh: 人資專員｜連鎖零售品牌, en: HR Specialist | Retail chain}
     oneline:                                    # 沒展開時看到的一行重點
-      zh: 門市訓練與認證、錄用前照會、門市人力分析
-      en: Store training and certification, pre-hire reference checks, staffing analysis
+      zh: 門市訓練與認證、錄用前照會、招募支援
+      en: Store training and certification, reference checks, recruiting support
     points:
       zh:
-        - 主導營業端訓練：能力檢定、實體課程主持、專業單元授課講師；重建題庫並改版技能檢定回饋
-        - 主持每一梯線上新人訓練，並主講服務與商品單元；接手後推薦度提升 9～14 個百分點
-        - 建立照會題綱，累計約 70 件錄用前照會，照會量一年成長約 2.5 倍
-        - 每月製作門市人力報表，找出招募卡點並自建門市招募網站
-        - 支援總處、門市、校園三條招募線，對接 25 所以上大專院校系所
-        - 與主管、同仁共同開發試用期評核流程與 8 份表單，並負責執行
-        - 執行新人關懷專案，確保實習生與正職夥伴適應狀態
-        - 建構 SharePoint 學習網並負責維護
-        - 進行中：主導商圈經營分析課程的內講化
+        - 門市訓練：能力檢定、實體課程主持、專業單元授課
+        - 主導線上新人訓練，主持每一梯並主講服務與商品單元
+        - 建立照會題綱，執行錄用前照會
+        - 整理門市人力報表，並建置門市招募網站
+        - 支援總處、門市與校園招募
+        - 與主管、同仁共同開發試用期評核流程
+        - 執行新人關懷，追蹤新進夥伴的適應狀況
+        - 建置並維護內部學習網站
       en:
-        - "Lead store-side training: skills assessments, classroom sessions and sales modules; rebuilt the test bank and redesigned assessment feedback"
-        - Host every online new-hire training session and teach the service and product modules; recommendation rate up 9–14 percentage points since I took over
-        - Built a reference-check question guide; about 70 checks completed, with volume up about 2.5× in one year
-        - Produce monthly store staffing reports, find hiring bottlenecks, and built a store recruiting website
-        - Support head-office, store and campus hiring; partnered with 25+ university departments
-        - Co-developed a probation review process and 8 forms with my manager and colleagues, and run it
-        - Run a new-hire care program that follows up on interns and full-time staff
-        - Built and maintain a SharePoint learning site
-        - "In progress: leading the move of a trade-area analysis course to in-house trainers"
+        - "Store training: skills assessments, classroom sessions and sales modules"
+        - Lead online new-hire training, hosting every session and teaching the service and product modules
+        - Built a reference-check question guide and run pre-hire checks
+        - Prepare store staffing reports and built a store recruiting website
+        - Support head-office, store and campus hiring
+        - Co-developed a probation review process with my manager and colleagues
+        - Run new-hire care check-ins to see how new staff are settling in
+        - Built and maintain an internal learning site
   - period: {zh: 2022/6 – 2024/11, en: Jun 2022 – Nov 2024}
     title: {zh: 培訓管理師｜企業管理顧問公司, en: Training Program Manager | Management consulting firm}
     oneline:
@@ -317,17 +323,17 @@ experience:
       en: Corporate training programs, from planning and trainer matching to final reports
     points:
       zh:
-        - 企業內訓練方案推薦、課程講師媒合及客戶端溝通對焦
-        - 教材及教具準備、訓練成效評估方式設計
-        - 結案資料整理分析、年度結案簡報製作及說明
-        - 現場行政管理：簽到表單、開場結語、設備設定、流程與餐食安排
-        - 公司內擔任招募執行端，將內部訓練教材電子化並維護更新
+        - 企業內訓方案規劃、講師媒合與客戶溝通
+        - 教材準備與訓練成效評估設計
+        - 結案資料分析與年度結案簡報
+        - 課程現場執行與行政管理
+        - 內部招募執行，並將訓練教材電子化
       en:
-        - Recommended in-house training programs, matched trainers and aligned with clients
-        - Prepared materials and designed training evaluation methods
+        - Planned in-house training programs, matched trainers and worked with clients
+        - Prepared materials and designed training evaluations
         - Analyzed project data and presented annual wrap-up reports
-        - "Ran on-site logistics: sign-in, opening and closing remarks, equipment, schedule and catering"
-        - Handled internal recruiting and digitized internal training materials
+        - Ran on-site course logistics
+        - Handled internal recruiting and digitized training materials
   - period: {zh: 2021/9 – 2022/2, en: Sep 2021 – Feb 2022}
     title: {zh: 幼教班助教｜連鎖美語教育機構, en: Preschool Teaching Assistant | English-language education chain}
     oneline:
@@ -335,13 +341,13 @@ experience:
       en: Teaching assistant for a class of about 20 preschoolers, including bilingual teaching
     points:
       zh:
-        - 擔任約 20 位學齡前兒童的班級助教
-        - 協助規劃與執行教學活動，含雙語教學
-        - 處理班級行政事務，照顧幼兒日常生活
+        - 擔任約 20 位幼兒的班級助教
+        - 協助教學活動，含雙語教學
+        - 班級行政與幼兒日常照顧
       en:
         - Teaching assistant for a class of about 20 preschoolers
-        - Helped plan and run lessons, including bilingual teaching
-        - Handled class administration and children's daily care
+        - Supported lessons, including bilingual teaching
+        - Class administration and daily care
 
 education:
   - label: {zh: 學歷, en: Education}

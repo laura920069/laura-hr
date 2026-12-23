@@ -172,6 +172,13 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 
 ---
 
+### 9. 字體
+- 內文和標題用思源宋體。網站自帶一份只含目前用到的字的字型檔（`assets/fonts/laura-serif.woff2`），手機也看得到。
+- 之後新增的文字如果有新的字，會自動改用 Google 字型顯示，不會缺字；想讓新字也用自帶字型，請 Claude 重新產生這個檔案。
+- 標題預留了「02流線形」，把字體檔交給 Claude 就能換上。
+
+---
+
 ## 四、content.yml 的三條格式規則
 
 | 規則 | ✅ 正確 | ❌ 錯誤 |
