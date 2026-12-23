@@ -7,10 +7,18 @@
 #  2. 每一行前面的空格數不要動（空格代表層級，像大綱的縮排）
 #  3. 清單項目用「- 」開頭（減號＋空格）
 #
+#  中英文：
+#  - 有兩種語言的地方，都寫成 zh:（中文）和 en:（英文）兩份
+#  - 中文頁是網站首頁，英文頁在網址後面加 /en/，上方「語言」選單可以切換
+#  - 改中文時，記得順手改英文，兩邊才會一致
+#  - 英文句子裡有「英文冒號＋空格」，或寫在 { } 裡的文字有半形逗號 , 時，那段要用雙引號 " " 包起來
+#
 #  小技巧：
 #  - 寫成【待補…】【請確認…】【待確認…】【可補…】【取自…】的地方會變紅字，提醒你還沒補
 #    （其他【】例如【人資】會照常顯示，不會變紅）
-#  - gallery ＝ 點開專案時，像塔羅牌一樣展開的照片（建議 2～5 張，直式 2:3）
+#  - 自我介紹裡用 **兩個星號** 包起來的字，會變成斜體強調字
+#  - 自我介紹裡寫 [[檔名]]，會在那個位置插入 images/icons/檔名.png 小圖示（例如 [[laptop]]）
+#  - gallery ＝ 點開專案時，像塔羅牌一樣展開的照片（建議 2～4 張，直式 2:3）
 #  - show: false ＝ 先藏起來不顯示；改成 show: true 就會出現
 #  - 照片欄位留空（寫成 photo: ""）就會顯示灰色佔位色塊
 #  - # 開頭的是註解（給你看的說明），網站上不會顯示
@@ -20,398 +28,295 @@
 # ---------- 全站設定 ----------
 site:
   name: Laura                                   # 左上角和頁尾的名字
-  page_title: Laura｜個人專案作品集 x 工作經歷 ｜ Personal Projects & Work Experience  # 瀏覽器分頁上的標題
-  description: 我想透過這個網站跟大家分享我正在做的事情! I would like to share what I am doing with everyone   # Google 搜尋結果下方的介紹
-  email: laura920069@gmail.com                  # 所有「發信聯絡」按鈕會寄到這裡（畫面上不顯示）
-  contact_button: contact me                        # 聯絡按鈕上的字
+  page_title:                                   # 瀏覽器分頁上的標題
+    zh: Laura｜培訓規劃 × 數據分析 × 專案執行
+    en: Laura | Training Design × Data Analysis × Project Execution
+  description:                                  # Google 搜尋結果下方的介紹
+    zh: Laura 的個人作品集：培訓規劃、數據分析與專案執行的實際案例。
+    en: Laura's portfolio of real projects in training design, data analysis and project execution.
+  email: laura920069@gmail.com                  # 所有「contact me」按鈕會寄到這裡（畫面上不顯示）
+  contact_button: contact me                    # 聯絡按鈕上的字（中英文共用）
   footer: © 2026 Laura
 
 
-# ---------- 1. 首屏 ----------
-hero:
-  cover_photo: images/landscape.jpg             # 最上方的風景封面照（橫式）
-  photo: images/portrait.jpg                    # 大頭照（直式）
-  label: Personal Projects & Work Experience                 # 標題上方的小英文
-  title: 專案作品 x 工作經歷                         # 大標題
-  subtitle: ｜熱愛學習新技能 • 始終對人抱持好奇心
-            ｜Stay curious & Keep moving forward
-  tagline: ｜提供訓練解方➤到in-house規劃執行｜招募面試安排➤到照會深度把關｜
-  second_button: 看看我的經歷                       # 第二顆按鈕，會跳到「三大代表作」
-  highlights:                                   # 四個亮點數字（建議維持 4 個）
-    - number: 100+
-      text: 門市訓練鋪展：  專業技能檢定、課程主講、訓後追蹤及成效分析
-    - number: 70+
-      text: 任用前結構化照會，當公司用人的守門員
-    - number: 每月
-      text: 門市人力報表分析，找出招募卡點
-    - number: 2套
-      text: AI工作日誌撰寫工具、門市招募QA工具，把需求落地 用最省力的方式解決
+# ---------- 畫面上的固定小字（選單、按鈕） ----------
+ui:
+  nav_projects: {zh: 專案, en: Projects}
+  nav_experience: {zh: 經歷, en: Experience}
+  nav_contact: {zh: 聯絡, en: Contact}
+  language: {zh: 語言, en: Language}
+  open: {zh: 看亮點 ＋, en: Highlights ＋}          # 專案卡片沒展開時的字
+  close: {zh: 收起 －, en: Close －}                 # 卡片展開後的字
+  more_detail: {zh: 看細節 ＋, en: Details ＋}       # 經歷沒展開時的字
+  scroll_hint: {zh: 往下滑 ↓, en: Scroll down ↓}    # 開場動畫下方的提示字
 
 
-# ---------- 2. 職涯快照（首屏下方的深色橫條） ----------
-snapshot:
-  - label: 現職 Current Position
-    text: 人資專員HR Specialist ｜訓練＋招募 Recruitment & Training
-  - label: 經歷 Work Experience
-    text: 【人資】2年｜【培訓專案管理師】2年｜【英文幼教講師】0.5年｜【餐飲服務業】0.5年
-  - label: 學歷 Education
-    text: 輔仁大學 臨床心理學系 ｜ Department of Clinical Psychology, Fu Jen Catholic University
-  - label: 語言 Language Proficiency
-    text: TOEIC 940
+# ---------- 1. 開場動畫（角色捧著筆電，往下滑就鑽進螢幕） ----------
+#  角色圖還沒做好之前，請保持 show: false，最上方會顯示原本的風景封面照
+opening:
+  show: false
+  image: images/hero-avatar.png                 # 角色捧筆電的圖（橫式 4:3，寬 2400px 以上）
+  alt: {zh: Laura 的 3D 角色捧著筆電, en: A 3D character of Laura holding a laptop}
+  # 筆電螢幕在圖片裡的位置（從左上角算起，用整張圖寬高的百分比表示）
+  # 換了角色圖之後，把圖傳給 Claude 幫你重新量
+  screen_x: 36%                                 # 螢幕左上角離圖片左邊多遠
+  screen_y: 50%                                 # 螢幕左上角離圖片上緣多遠
+  screen_w: 28%                                 # 螢幕寬度
+  screen_h: 23%                                 # 螢幕高度
+  zoom: 6                                       # 滑到底時放大幾倍（螢幕沒有蓋滿畫面就調大）
+  screen_text: {zh: 你好，我是 Laura, en: "Hi, I'm Laura"}   # 筆電螢幕上顯示的字
+
+cover_photo: images/landscape.jpg               # 開場動畫關閉時，最上方顯示的風景封面照（橫式）
 
 
-# ---------- 3. 三大代表作（往下滑會一張張疊上來） ----------
-featured_section:
-  show: true
-  label: 01 · Featured Work
-  heading: 作品/專案
+# ---------- 2. 自我介紹 ----------
+intro:
+  photo: images/portrait.jpg                    # 大頭照（直式 4:5）
+  label: {zh: 個人作品集, en: Portfolio}          # 標題上方的小字
+  title:                                        # 大標題
+    zh: 培訓規劃 × 數據分析 × 專案執行
+    en: Training Design × Data Analysis × Project Execution
+  subtitle:                                     # 大標題下方的一句話
+    zh: 4 年企業培訓與人資實務經驗，擅長流程優化、跨部門協作與數位工具應用
+    en: 4 years in corporate training and HR, skilled in process improvement, cross-functional collaboration and digital tools
+  second_button: {zh: 看看我的專案, en: See my projects}
+  # 下面這段會隨著往下滑，一個字一個字亮起來。建議中文 80～150 字
+  # 用 | 開頭、下一行起每行空 6 格寫內容；空一行＝分段
+  text:
+    zh: |
+      嗨，我是 Laura，我熱愛學習新技能，也始終對人抱持好奇心。**臨床心理系**畢業，現正在企業中以人資的身分深耕**培訓和招募**領域，負責過近 100 間門市的訓練與認證。
 
-featured:
-  - show: true
-    photo: images/training.jpg
-    photo_note: 【照片：授課或主持課程的畫面】     # 沒放照片時顯示的提示字
-    number: 近 100 間
-    number_note: 門市的營業端訓練，由我主導
-    title: 主導營業端訓練
-    summary: 能力檢定、實體課程主持、專業單元授課，一條龍負責。
-    tags: [訓練主導, 講師, 評量設計]
-    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
-      - image: images/training-1.jpg
-        caption: 能力檢定現場
-      - image: images/training-2.jpg
-        caption: 實體課程主持
-      - image: images/training-3.jpg
-        caption: 專業單元授課
-    details:                                    # 點「看做法」後展開的內容
-      - heading: 背景
-        text: 門市銷售必須通過專業認證，包含影片技能檢定、實體課、筆試與補考，橫跨全台門市與多位講師。
-      - heading: 我負責的
-        points:
-          - 能力檢定：改版技能檢定回饋（寫出時間點、正確做法、原因），重建筆試題庫（單元標籤＋A／B 卷）
-          - 實體課程主持：獨立負責認證課程的場地、流程、主持、評鑑說明與線上補考
-          - 專業單元講師：擔任專業銷售單元授課講師；線上新人訓練主講，接手後推薦度提升 9～14 個百分點
-      - heading: 成果
-        text: 檢定回饋讓學員知道怎麼改，題庫換卷、補考更公平；整套流程寫成 SOP，可以直接交接。【可補：認證通過率、受訓人次】
+      我喜歡發掘問題、**自己開發工具**和技能來延伸解決方案：表單、報表，甚至一個招募網站，幫助人解決問題是我最大的成就感來源。
+    en: |
+      Hi, I'm Laura. I love learning new skills and stay curious about people. A **clinical psychology** graduate, I now work in HR with a focus on **training and recruitment**, and have run training and certification for nearly 100 retail stores.
 
-  - show: true
-    photo: images/reference.jpg
-    photo_note: 【照片：照會題綱示意圖】
-    number: 約 70 件
-    number_note: 錄用前結構化照會，一年成長約 2.5 倍
-    title: 照會守門員
-    summary: 面試看不到的地方，由照會補足，幫用人主管把關最後一道關。
-    tags: [招募, 錄用決策]
-    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
-      - image: images/reference-1.jpg
-        caption: 照會題綱示意圖
-      - image: images/reference-2.jpg
-        caption: 照會流程示意圖
-    details:
-      - heading: 背景
-        text: 錄用前的工作照會沒有統一題綱，品質因人而異。
-      - heading: 做法
-        points:
-          - 設計照會題綱，涵蓋任職資訊、工作表現、團隊合作、改善空間、離職原因，以及 1～10 分的錄用評估
-          - 較高職等加問領導風格與人才培育
-          - 照會紀錄整理後交主管決策，流程寫入交接清單
-      - heading: 成果
-        text: 累計約 70 件結構化照會，照會量一年成長約 2.5 倍；新人可以直接照題綱接手。【可補：照會後改變錄用決定的案例數】
-
-  - show: true
-    photo: images/recruit-site.jpg
-    photo_note: 【照片：招募網站畫面截圖】
-    number: 每月
-    number_note: 門市人力報表 → 找出招募卡點 → 做出工具
-    title: 用人力數據找問題，自己做出解法
-    summary: 從日常紀錄和月報發現門市招募的問題，並做出一個實際可用的招募網站。
-    tags: [人力分析, 招募改善]
-    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
-      - image: images/recruit-1.jpg
-        caption: 招募網站首頁
-      - image: images/recruit-2.jpg
-        caption: 招募 QA 工具畫面
-      - image: images/recruit-3.jpg
-        caption: 人力報表示意圖
-    details:
-      - heading: 背景
-        text: 近百間門市的人力狀況分散在各店，缺人的原因不容易看清楚。
-      - heading: 做法
-        points:
-          - 每月製作門市人力報表，追蹤缺編、到職與離職
-          - 從報表和日常招募紀錄整理出門市招募的卡點【請確認：這些發現被納入部門年度計畫的說法是否正確】
-          - 針對問題做出一個實際可用的門市招募網站【待補：網站解決了什麼問題、誰在用】
-      - heading: 成果
-        text: 從「看報表」走到「做出解法」。網站操作請看下方作品影片。
+      I like uncovering problems and **building my own tools** and skills to extend the solution, from forms and reports to a recruiting website. Helping people solve problems is my greatest source of fulfillment.
 
 
-# ---------- 4. 作品影片 ----------
-videos_section:
-  show: true
-  label: Video Works
-  heading: 作品影片
-
-videos:
-  - show: true
-    file: videos/video1.mp4        # 影片檔（mp4，單檔 100MB 以內）
-    poster: images/video1.jpg      # 影片封面圖
-    youtube: ""                    # 如果影片放在 YouTube，把影片 ID 貼在這裡（網址 watch?v= 後面那串），上面 file 就不會用到
-    title: 門市招募網站 Demo
-    text: 【因對於招募法規不熟悉導致的勞資爭議，透過訓練從源頭解決】
-  - show: true
-    file: videos/video2.mp4
-    poster: images/video2.jpg
-    youtube: ""
-    title: 【待補：影片 2 標題】
-    text: 【待補：一句話說明】
-
-
-# ---------- 5. 能力地圖 ----------
-skills_section:
-  show: true
-  label: 02 · What I Do
-  heading: 能力地圖
-
-skills:
-  - title: 訓練（主軸）
-    points:
-      - 主導營業端訓練：能力檢定、實體課程主持、專業單元授課
-      - 線上新人訓練主講，接手後推薦度提升 9～14 個百分點
-      - 開發專業銷售與新人訓練教材（標竿影片、閱讀、測驗、話術評鑑）
-      - 建構 SharePoint 學習網並負責維護
-  - title: 招募
-    points:
-      - 照會守門：約 70 件錄用前結構化照會
-      - 總處職缺：履歷篩選、面試邀約
-      - 門市職缺：旺季每天配對 100～200 位求職者
-      - 校園招募：對接 25 所以上大專院校系所
-  - title: 人力分析與留任
-    points:
-      - 每月門市人力報表製作與分析
-      - 從數據找出招募卡點，自建門市招募網站
-      - 執行新人關懷專案，追蹤新人第一個月的適應狀態
-
-
-# ---------- 6. 工作經歷（由新到舊） ----------
-experience_section:
-  show: true
-  label: 03 · Experience
-  heading: 工作經歷
-
-experience:
-  - period: 2025/2 – 至今
-    title: 人資專員｜連鎖鞋類零售品牌
-    oneline: 主導營業端訓練＋照會守門＋門市人力分析     # 沒展開時看到的一行重點
-    points:
-      - 主導營業端訓練：能力檢定、實體課程主持、專業單元授課講師；重建題庫並改版技能檢定回饋
-      - 線上新人訓練主講，接手後推薦度提升 9～14 個百分點
-      - 建立照會題綱，累計約 70 件錄用前照會，照會量一年成長約 2.5 倍
-      - 每月製作門市人力報表，找出招募卡點並自建門市招募網站
-      - 支援總處、門市、校園三條招募線，對接 25 所以上大專院校系所
-      - 執行新人關懷專案，確保實習生與正職夥伴適應狀態
-      - 進行中：主導商圈經營分析課程的內講化
-  - period: 2022/6 – 2024/11
-    title: 培訓管理師｜企業管理顧問公司
-    oneline: 企業培訓方案的開發、提案與客戶經營
-    points:
-      - 開發企業客戶，規劃並提案培訓方案
-      - 製作提案簡報，向客戶說明課程內容
-      - 更新與維護客戶資料，持續追蹤合作需求
-      - 【待確認：以上內容和成果】
-  - period: 2021/9 – 2022/2
-    title: 幼教班助教｜連鎖美語教育機構
-    oneline: 約 20 位學齡前兒童的班級助教，含雙語教學
-    points:
-      - 擔任約 20 位學齡前兒童的班級助教
-      - 協助規劃與執行教學活動，含雙語教學
-      - 處理班級行政事務，照顧幼兒日常生活
-
-
-# ---------- 7. 其他專案（點開看詳情） ----------
+# ---------- 3. 精選專案（卡片只露出照片、大標題、小字；點開才看到亮點和更多照片） ----------
 projects_section:
   show: true
-  label: 04 · More Projects
-  heading: 其他專案
+  label: {zh: 01 · 精選專案, en: 01 · Selected Projects}
+  heading: {zh: 我做過的專案, en: What I've Built}
+  more_text: {zh: 完整的做法與過程，歡迎來信聊聊 →, en: "Want the full story? Let's talk →"}   # 每張卡片展開後最下面的一句話
 
 projects:
   - show: true
-    badge: NOW · 進行中            # 卡片左上角的小字
-    title: 商圈經營分析課程內講化
-    oneline: 把外部課程轉成內部講師授課，由我主導
-    tags: [課程開發, 進行中]
-    details:
-      - heading: 目標
-        text: 【待補：為什麼要內講化（成本、可複製、貼近門市實況）】
-      - heading: 我在做的
-        text: 【待補：例如課綱拆解、講師培養、教材改寫、試教】
-      - heading: 預計時程
-        text: 【待補】
+    photo: images/training.jpg                  # 卡片大圖（橫式 4:3）
+    title: {zh: 門市銷售培訓與認證, en: Retail Sales Training & Certification}
+    sub:
+      zh: 涵蓋近 100 間門市｜新人訓練推薦度提升 9～14 個百分點
+      en: Nearly 100 stores | New-hire training recommendation up 9–14 percentage points
+    points:                                     # 點開後的 3 個亮點
+      zh:
+        - 主導近 100 間門市的訓練，能把同一套標準帶到各地
+        - 接手主講後，推薦度提升 9～14 個百分點
+        - 流程寫成 SOP，換人也能接手
+      en:
+        - Led training for nearly 100 stores, bringing one standard to every location
+        - Raised the recommendation rate by 9–14 percentage points after taking over as lead trainer
+        - Documented the process as SOPs so anyone can take it over
+    gallery:                                    # 點開時像塔羅牌一樣展開的照片（直式 2:3）
+      - image: images/training-1.jpg
+        caption: {zh: 能力檢定現場, en: Skills assessment}
+      - image: images/training-2.jpg
+        caption: {zh: 實體課程主持, en: Hosting a classroom session}
+      - image: images/training-3.jpg
+        caption: {zh: 專業單元授課, en: Teaching a sales module}
 
   - show: true
-    badge: CASE
-    title: 技能檢定回饋改版
-    oneline: 從「列出漏掉的項目」改成「寫出怎麼改、為什麼」
-    tags: [評量設計]
-    details:
-      - heading: 背景
-        text: 門市銷售認證課程有一關是影片技能檢定。舊版回饋只列出漏掉的項目編號，學員不知道要怎麼改，補考也沒有方向。
-      - heading: 做法
-        text: 新版回饋規格，每個未通過的項目都寫清楚三件事；另外寫出做得好的地方，用顏色區分通過與未通過，並附上補考方式。
-        points:
-          - 在影片的哪個時間點
-          - 哪裡不對、正確的做法是什麼
-          - 站在顧客的角度，為什麼要這樣做
-      - heading: 成果
-        text: 學員看完回饋就知道怎麼修正，補考準備更有方向；回饋規格可以沿用到之後的每一期。
+    photo: images/reference.jpg
+    title: {zh: 結構化人才評估, en: Structured Candidate Assessment}
+    sub:
+      zh: 累計約 70 件錄用前照會｜一年成長約 2.5 倍
+      en: About 70 pre-hire reference checks | Volume up about 2.5× in one year
+    points:
+      zh:
+        - 約 70 件錄用前照會，補上面試看不到的資訊
+        - 統一題綱和評分，讓判斷有依據
+        - 一年內處理量成長約 2.5 倍
+      en:
+        - About 70 pre-hire reference checks that fill the gaps an interview leaves
+        - A shared question guide and scoring, so hiring decisions rest on evidence
+        - Handled about 2.5× more checks within one year
+    gallery:
+      - image: images/reference-1.jpg
+        caption: {zh: 照會題綱示意圖, en: Question guide (illustration)}
+      - image: images/reference-2.jpg
+        caption: {zh: 照會流程示意圖, en: Process flow (illustration)}
 
   - show: true
-    badge: CASE
-    title: 認證題庫重建
-    oneline: 單元標籤＋A／B 卷，換卷、補考更省力也更公平
-    tags: [評量設計]
-    details:
-      - heading: 背景
-        text: 認證課程的筆試題目多年沒有更新，和新版課程內容對不上；補考時也可能考到和初考一樣的題目。
-      - heading: 做法
-        points:
-          - 依新課程內容重新配置各單元的題數比重
-          - 每一題標上單元標籤，換卷時只要確認同單元有替換
-          - 建立 A／B 卷追蹤表，確保補考題目和初考不同
-      - heading: 成果
-        text: 換卷從「整份重出」變成「按標籤替換」；補考不再重複初考題目，考試更公平。
+    photo: images/recruit-site.jpg
+    title: {zh: 人力數據分析與招募網站建置, en: Workforce Analytics & Recruiting Website}
+    sub:
+      zh: 每月門市人力報表｜自建招募網站與 AI 工具
+      en: Monthly store staffing reports | Self-built recruiting website and AI tools
+    points:
+      zh:
+        - 每月分析門市人力，找出卡點
+        - 自己做出可用的網站，不只提建議
+        - 做出 AI 工作日誌和 QA 工具，節省重複工作
+      en:
+        - Analyze store staffing every month to find the bottlenecks
+        - Built a working website myself instead of stopping at recommendations
+        - Created an AI work-log writer and a QA tool to cut repetitive work
+    video: videos/video1.mp4                    # 點開後顯示的影片；沒有影片就寫 ""
+    video_poster: images/video1.jpg             # 影片封面圖
+    youtube: ""                                 # 影片放在 YouTube 的話，貼影片 ID（網址 watch?v= 後面那串），上面 video 就不會用到
+    gallery:
+      - image: images/recruit-1.jpg
+        caption: {zh: 招募網站首頁, en: Recruiting website home page}
+      - image: images/recruit-2.jpg
+        caption: {zh: 招募 QA 工具畫面, en: Recruiting QA tool}
+      - image: images/recruit-3.jpg
+        caption: {zh: 人力報表示意圖, en: Staffing report (illustration)}
 
   - show: true
-    badge: CASE
-    title: 線上新人訓練改版
-    oneline: 接手主講後，推薦度提升 9～14 個百分點
-    tags: [訓練講師]
-    details:
-      - heading: 背景
-        text: 門市新人每月一梯線上新人訓練。原本的課前題目問不到學員實際的學習與適應狀態。
-      - heading: 做法
-        points:
-          - 重新設計課前題目，了解學員真正卡在哪裡
-          - 依學員程度，把商品課程從逐題複習改成更精簡、互動更多的方式
-          - 題庫新增資訊安全題目
-          - 分析課後問卷，比較接手前後的推薦度
-      - heading: 成果
-        text: 後期擔任主講，接手後推薦度提升 9～14 個百分點，沒有學員給負評。樣本數有限，屬於正向趨勢，解讀時保守看待。
+    photo: images/probation.jpg
+    title: {zh: 試用期評核制度建立, en: Probation Review System}
+    sub:
+      zh: 8 份標準表單｜第 30、60、80 天三階段評核
+      en: 8 standard forms | Reviews on day 30, 60 and 80
+    points:
+      zh:
+        - 與主管、同仁共同開發 8 份表單，並負責執行
+        - 從期限前才檢視，改成第 30、60、80 天確認
+        - 未達標時，3 個工作日內啟動改善
+      en:
+        - Co-developed 8 forms with my manager and colleagues, and run the process
+        - Moved from last-minute checks to reviews on day 30, 60 and 80
+        - Improvement plans start within 3 working days when goals are missed
+    gallery:
+      - image: images/probation-1.jpg
+        caption: {zh: 三階段評核時間軸（示意圖）, en: Three-stage timeline (illustration)}
+      - image: images/probation-2.jpg
+        caption: {zh: KPI 目標單範本（示意圖）, en: KPI goal sheet (illustration)}
 
   - show: true
-    badge: CASE
-    title: 校園招募
-    oneline: 對接 25 所以上大專院校系所，從說明會到實習評分
-    tags: [招募]
-    gallery:                                    # 點開「看做法」時，照片像塔羅牌一樣展開；點牌可放大
+    photo: images/campus.jpg
+    title: {zh: 校園合作與關係經營, en: Campus Partnerships}
+    sub:
+      zh: 對接 25 所以上大專院校系所｜說明會、就業博覽會到實習管理
+      en: 25+ university departments | From info sessions and job fairs to internships
+    points:
+      zh:
+        - 對接 25 所以上大專院校系所
+        - 協調學校、主管和學生三方
+        - 自製 LINE 機器人維持聯繫
+      en:
+        - Partnered with 25+ university departments
+        - Coordinated schools, store managers and students
+        - Built a LINE bot to stay in touch with students
+    gallery:
       - image: images/campus-1.jpg
-        caption: 校園說明會
+        caption: {zh: 校園說明會, en: Campus info session}
       - image: images/campus-2.jpg
-        caption: 就業博覽會攤位
-    details:
-      - heading: 背景
-        text: 門市需要穩定的新血；校園合作牽涉學校、科系老師、門市主管與學生多方。
-      - heading: 做法
-        points:
-          - 聯絡並對接 25 所以上大專院校系所，到校舉辦企業說明會、參加校園就業博覽會，並進行現場初面
-          - 處理實習合約、報到前 2～3 週的報到通知、實習期間追蹤、評分與時數證明
-          - 學生出狀況時，即時聯繫門市主管與學校老師
-          - 製作 LINE 機器人，方便與學生保持聯繫
-      - heading: 成果
-        text: 建立從說明會到實習結束的完整流程。【待補：實習生人數、留任人數，確認後再放】
+        caption: {zh: 就業博覽會攤位, en: Job fair booth}
 
   - show: true
-    badge: CASE
-    title: 新人關懷專案
-    oneline: 追蹤新人第一個月的適應狀態
-    tags: [留任]
-    details:
-      - heading: 背景
-        text: 新人早期離職，公司需要更有系統地追蹤新人第一個月的狀況。
-      - heading: 做法
-        points:
-          - 專案內容包含新人問卷、HR 電訪，以及給主管用的提示卡
-          - 追蹤三項完成率：新人問卷、主管回饋、HR 關懷
-          - 每月寄出關懷清單、彙整月報，並把離職原因回饋給招募與訓練
-      - heading: 成果
-        text: 執行新人關懷專案，確保實習生與正職夥伴適應狀態；問卷、題綱與月報架構都完整留存。
-
-  - show: true
-    badge: CASE
-    title: SharePoint 學習網
-    oneline: 建置學習平台，並負責更新、帳號與連線維護
-    tags: [數位學習]
-    details:
-      - heading: 背景
-        text: 學習影片和教材需要一個集中管理、可以控管權限的平台。
-      - heading: 做法
-        points:
-          - 建構 SharePoint 學習網
-          - 協助後續更新維護、帳號管理，以及連線問題排除
-      - heading: 成果
-        text: 學習資源集中在同一個平台，依權限開放給需要的人。
-
-  - show: true
-    badge: CASE
-    title: 訓練教材開發
-    oneline: 標竿影片、閱讀、線上測驗、視訊話術評鑑
-    tags: [教材開發]
-    details:
-      - heading: 背景
-        text: 專業銷售和新人訓練需要標準化的教材，而且要能確認學員真的學會。
-      - heading: 做法
-        text: 更新及開發訓練單元，教材包含：標竿影片拍攝剪輯 → 閱讀教材 → 線上測驗 → 視訊話術評鑑
-      - heading: 成果
-        text: 專業銷售與新人訓練都有一套「看、讀、測、演練」的完整教材。
-
-  - show: false                    # 暫時隱藏：補完實際內容再改成 true
-    badge: CASE
-    title: AI 輔助工作流程
-    oneline: 用 AI 整理資料、核對數據，並自己把關品質
-    tags: [AI 應用]
-    details:
-      - heading: 做法（目前的例子）
-        points:
-          - 求職資料整理：把近 2 年工作紀錄整理成 STAR 成就庫，依 8 種職務產出版本，並交叉檢查各版本數字一致
-          - 數據核對：用 AI 協助設計 Excel 核對方式，找出彙整表與明細的落差
-          - 個人品牌：規劃 LinkedIn 個人檔案與貼文主題，並自行修改成符合實際的版本
-      - heading: 重點
-        text: AI 負責整理和初稿，我負責核對、修正和最後判斷。
-      - heading: 待補
-        text: 【待補：實際用 AI 做過的事、原本怎麼做、用 AI 之後的差別】
+    photo: images/kb-demo.jpg
+    title: {zh: 個人知識庫網站, en: Personal Knowledge Base}
+    sub:
+      zh: 4 大領域知識整理｜來源標示、概念卡與關係圖譜（demo）
+      en: 4 knowledge areas | Sources, concept cards and a knowledge graph (demo)
+    points:
+      zh:
+        - 每天整理 4 個領域的重點
+        - 標示來源與可信度
+        - 用概念卡和圖譜串起知識
+      en:
+        - Summarizes key points in 4 areas every day
+        - Every note lists its source and credibility
+        - Concept cards and a graph connect what I learn
+    gallery:
+      - image: images/kb-demo-1.jpg
+        caption: {zh: 每日整理（示意畫面）, en: Daily notes (demo)}
+      - image: images/kb-demo-2.jpg
+        caption: {zh: 概念卡與關係圖譜（示意畫面）, en: Concept cards and graph (demo)}
 
 
-# ---------- 8. 工作方法 ----------
-how_section:
+# ---------- 4. 經歷與學歷 ----------
+experience_section:
   show: true
-  label: 05 · How I Work
-  heading: 我的工作方法
+  label: {zh: 02 · 經歷, en: 02 · Experience}
+  heading: {zh: 經歷與學歷, en: Experience & Education}
 
-how:
-  steps: [盤點流程, 找出卡點, 重新設計, 寫成 SOP]     # 四個步驟方塊
-  example: 例如認證題庫多年沒更新，我依新課程調整比重、用單元標籤分類，並建立 A／B 卷追蹤表。
-  quote: 【待補：一段你自己的話，說明臨床心理背景怎麼幫助你做招募、訓練和新人關懷】
-
-
-# ---------- 9. 學歷・證照・工具 ----------
-education_section:
-  show: true
-  label: 06 · Education & Tools
-  heading: 學歷・證照・工具
+experience:
+  - period: {zh: 2025/2 – 至今, en: Feb 2025 – Present}
+    title: {zh: 人資專員｜連鎖鞋類零售品牌, en: HR Specialist | Retail footwear chain}
+    oneline:                                    # 沒展開時看到的一行重點
+      zh: 門市訓練與認證、錄用前照會、門市人力分析
+      en: Store training and certification, pre-hire reference checks, staffing analysis
+    points:
+      zh:
+        - 主導營業端訓練：能力檢定、實體課程主持、專業單元授課講師；重建題庫並改版技能檢定回饋
+        - 線上新人訓練主講，接手後推薦度提升 9～14 個百分點
+        - 建立照會題綱，累計約 70 件錄用前照會，照會量一年成長約 2.5 倍
+        - 每月製作門市人力報表，找出招募卡點並自建門市招募網站
+        - 支援總處、門市、校園三條招募線，對接 25 所以上大專院校系所
+        - 與主管、同仁共同開發試用期評核流程與 8 份表單，並負責執行
+        - 執行新人關懷專案，確保實習生與正職夥伴適應狀態
+        - 建構 SharePoint 學習網並負責維護
+        - 進行中：主導商圈經營分析課程的內講化
+      en:
+        - "Lead store-side training: skills assessments, classroom sessions and sales modules; rebuilt the test bank and redesigned assessment feedback"
+        - Lead trainer for online new-hire training; recommendation rate up 9–14 percentage points after I took over
+        - Built a reference-check question guide; about 70 checks completed, with volume up about 2.5× in one year
+        - Produce monthly store staffing reports, find hiring bottlenecks, and built a store recruiting website
+        - Support head-office, store and campus hiring; partnered with 25+ university departments
+        - Co-developed a probation review process and 8 forms with my manager and colleagues, and run it
+        - Run a new-hire care program that follows up on interns and full-time staff
+        - Built and maintain a SharePoint learning site
+        - "In progress: leading the move of a trade-area analysis course to in-house trainers"
+  - period: {zh: 2022/6 – 2024/11, en: Jun 2022 – Nov 2024}
+    title: {zh: 培訓管理師｜企業管理顧問公司, en: Training Program Manager | Management consulting firm}
+    oneline:
+      zh: 企業內訓方案規劃、講師媒合到結案分析
+      en: Corporate training programs, from planning and trainer matching to final reports
+    points:
+      zh:
+        - 企業內訓練方案推薦、課程講師媒合及客戶端溝通對焦
+        - 教材及教具準備、訓練成效評估方式設計
+        - 結案資料整理分析、年度結案簡報製作及說明
+        - 現場行政管理：簽到表單、開場結語、設備設定、流程與餐食安排
+        - 公司內擔任招募執行端，將內部訓練教材電子化並維護更新
+      en:
+        - Recommended in-house training programs, matched trainers and aligned with clients
+        - Prepared materials and designed training evaluation methods
+        - Analyzed project data and presented annual wrap-up reports
+        - "Ran on-site logistics: sign-in, opening and closing remarks, equipment, schedule and catering"
+        - Handled internal recruiting and digitized internal training materials
+  - period: {zh: 2021/9 – 2022/2, en: Sep 2021 – Feb 2022}
+    title: {zh: 幼教班助教｜連鎖美語教育機構, en: Preschool Teaching Assistant | English-language education chain}
+    oneline:
+      zh: 約 20 位學齡前兒童的班級助教，含雙語教學
+      en: Teaching assistant for a class of about 20 preschoolers, including bilingual teaching
+    points:
+      zh:
+        - 擔任約 20 位學齡前兒童的班級助教
+        - 協助規劃與執行教學活動，含雙語教學
+        - 處理班級行政事務，照顧幼兒日常生活
+      en:
+        - Teaching assistant for a class of about 20 preschoolers
+        - Helped plan and run lessons, including bilingual teaching
+        - Handled class administration and children's daily care
 
 education:
-  - label: 學歷
-    text: 輔仁大學 臨床心理學系（2015 – 2019）【取自 104，請確認】
-  - label: 證照
-    text: TOEIC 940、GEPT 全民英檢初級【取自 104，請確認】
-  - label: 語言
-    text: 中文（母語）、英文（TOEIC 940）、台語（中等）
-  - label: 進修
-    text: 人資 AI 課程（自學）【待補：課程名稱、時間】
+  - label: {zh: 學歷, en: Education}
+    text: {zh: 輔仁大學 臨床心理學系（2015 – 2019）, en: "Department of Clinical Psychology, Fu Jen Catholic University (2015 – 2019)"}
+  - label: {zh: 證照, en: Certificates}
+    text: {zh: TOEIC 940、GEPT 全民英檢初級, en: "TOEIC 940, GEPT Elementary"}
+  - label: {zh: 語言, en: Languages}
+    text: {zh: 中文（母語）、英文（TOEIC 940）、台語（中等）, en: "Mandarin (native), English (TOEIC 940), Taiwanese (intermediate)"}
 
-tools: [Excel, Microsoft Teams, SharePoint, SurveyCake, 威力導演, LINE 機器人, 104／1111／1HR, 生成式 AI]
+tools_label: {zh: 工具, en: Tools}
+tools:
+  zh: [Excel, Microsoft Teams, SharePoint, SurveyCake, 威力導演, LINE 機器人, 104／1111／1HR, 生成式 AI]
+  en: [Excel, Microsoft Teams, SharePoint, SurveyCake, PowerDirector, LINE bot, 104 / 1111 / 1HR job boards, Generative AI]
 
 
-# ---------- 10. 聯絡 ----------
+# ---------- 5. 聯絡 ----------
 contact:
-  label: 07 · Contact
-  heading: 歡迎交流
-  text: 歡迎交流招募與訓練實務。
+  label: {zh: 03 · 聯絡, en: 03 · Contact}
+  heading: {zh: 歡迎交流, en: "Let's Talk"}
+  text: {zh: 對我的經驗有興趣，歡迎來信聊聊。, en: "Interested in my work? I'd love to hear from you."}

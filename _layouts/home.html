@@ -1,0 +1,130 @@
+{%- comment -%}
+  網站版型（排版骨架），中文頁和英文頁共用。
+  文字、照片、影片請到 _data/content.yml 修改，這個檔案一般不需要動。
+  純 HTML＋CSS，沒有 JavaScript。
+{%- endcomment -%}
+{%- assign c = site.data.content -%}
+{%- assign L = page.lang | default: "zh" -%}
+{%- assign u = c.ui -%}
+{%- capture mail %}mailto:{{ c.site.email }}{% endcapture -%}
+<!DOCTYPE html>
+<html lang="{% if L == 'en' %}en{% else %}zh-Hant-TW{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% include tr.html o=c.site.page_title %}</title>
+<meta name="description" content="{% include tr.html o=c.site.description %}">
+<link rel="alternate" hreflang="zh-Hant" href="{{ '/' | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body id="top" class="lang-{{ L }}">
+<header><div class="wrap"><nav>
+<a class="brand" href="#top">{{ c.site.name | escape }}</a>
+{% if c.projects_section.show %}<a class="sec" href="#projects">{% include tr.html o=u.nav_projects %}</a>{% endif %}
+{% if c.experience_section.show %}<a class="sec" href="#experience">{% include tr.html o=u.nav_experience %}</a>{% endif %}
+<a class="sec" href="#contact">{% include tr.html o=u.nav_contact %}</a>
+<details class="lang"><summary aria-label="{% include tr.html o=u.language %}">🌐 <span>{% if L == 'en' %}EN{% else %}中文{% endif %}</span></summary>
+<div class="menu"><a href="{{ '/' | relative_url }}"{% if L != 'en' %} aria-current="page"{% endif %}>中文</a><a href="{{ '/en/' | relative_url }}"{% if L == 'en' %} aria-current="page"{% endif %}>English</a></div>
+</details>
+<a class="cta" href="{{ mail }}">{{ c.site.contact_button | escape }}</a>
+</nav></div></header>
+
+<main>
+{% if c.opening.show -%}
+<!-- 1. 開場動畫：角色捧著筆電，往下滑鑽進螢幕 -->
+<section class="opening" style="--sx:{{ c.opening.screen_x }};--sy:{{ c.opening.screen_y }};--sw:{{ c.opening.screen_w }};--sh:{{ c.opening.screen_h }};--zoom:{{ c.opening.zoom }}">
+<div class="op-sticky">
+<div class="op-scene">
+<img src="{{ c.opening.image | relative_url }}" alt="{% include tr.html o=c.opening.alt %}">
+<div class="op-screen"><span>{% include tr.html o=c.opening.screen_text %}</span></div>
+</div>
+<div class="op-hint" aria-hidden="true">{% include tr.html o=u.scroll_hint %}</div>
+<div class="op-fade" aria-hidden="true"></div>
+</div>
+</section>
+{%- else -%}
+<div class="cover" aria-hidden="true"><div class="img"{% if c.cover_photo != "" %} style="--img:url('{{ c.cover_photo | relative_url }}')"{% endif %}></div></div>
+{%- endif %}
+
+<!-- 2. 自我介紹 -->
+<section class="intro{% if c.opening.show %} no-cover{% endif %}" id="intro"><div class="wrap">
+<div class="intro-head">
+<div class="copy">
+<div class="label">{% include tr.html o=c.intro.label %}</div>
+<h1>{% include tr.html o=c.intro.title %}</h1>
+<p class="sub">{% include tr.html o=c.intro.subtitle %}</p>
+<div class="btns">
+<a class="btn primary" href="{{ mail }}">{{ c.site.contact_button | escape }}</a>
+{% if c.projects_section.show %}<a class="btn" href="#projects">{% include tr.html o=c.intro.second_button %}</a>{% endif %}
+</div>
+</div>
+<div class="photo"{% if c.intro.photo != "" %} style="--img:url('{{ c.intro.photo | relative_url }}')"{% endif %}></div>
+</div>
+{% include glow.html o=c.intro.text %}
+</div></section>
+
+{% if c.projects_section.show -%}
+<!-- 3. 精選專案 -->
+<section id="projects" class="alt"><div class="wrap">
+<div class="label reveal">{% include tr.html o=c.projects_section.label %}</div><h2 class="reveal">{% include tr.html o=c.projects_section.heading %}</h2>
+<div class="pgrid">
+{%- assign pn = 0 -%}
+{%- for pj in c.projects %}{% if pj.show %}{% assign pn = pn | plus: 1 %}
+<details class="proj reveal">
+<summary>
+<div class="pimg"{% if pj.photo != "" %} style="--img:url('{{ pj.photo | relative_url }}')"{% endif %}><span aria-hidden="true">{% if pn < 10 %}0{% endif %}{{ pn }}</span></div>
+<div class="ptxt">
+<div class="pnum">{% if pn < 10 %}0{% endif %}{{ pn }}</div>
+<h3>{% include tr.html o=pj.title %}</h3>
+<p class="psub">{% include tr.html o=pj.sub %}</p>
+<span class="more"><span class="o">{% include tr.html o=u.open %}</span><span class="c">{% include tr.html o=u.close %}</span></span>
+</div>
+</summary>
+<div class="pbody">
+<ul class="hl">{% for pt in pj.points[L] %}<li>{% include tr.html o=pt %}</li>{% endfor %}</ul>
+{%- if pj.youtube and pj.youtube != "" %}
+<div class="pvideo"><iframe src="https://www.youtube-nocookie.com/embed/{{ pj.youtube }}?rel=0" title="video" loading="lazy" allowfullscreen></iframe></div>
+{%- elsif pj.video and pj.video != "" %}
+<div class="pvideo"><video controls preload="none" playsinline{% if pj.video_poster and pj.video_poster != "" %} poster="{{ pj.video_poster | relative_url }}"{% endif %}><source src="{{ pj.video | relative_url }}" type="video/mp4"></video></div>
+{%- endif %}
+{% capture pid %}p{{ forloop.index }}{% endcapture %}{% include deck.html items=pj.gallery id=pid %}
+<a class="ask" href="{{ mail }}">{% include tr.html o=c.projects_section.more_text %}</a>
+</div>
+</details>
+{%- endif %}{% endfor %}
+</div></div></section>
+{%- endif %}
+
+{% if c.experience_section.show -%}
+<!-- 4. 經歷與學歷 -->
+<section id="experience"><div class="wrap">
+<div class="label reveal">{% include tr.html o=c.experience_section.label %}</div><h2 class="reveal">{% include tr.html o=c.experience_section.heading %}</h2>
+<div class="timeline">
+{%- for e in c.experience %}
+<details class="tl reveal"><summary><div class="when">{% include tr.html o=e.period %}</div><h3>{% include tr.html o=e.title %}</h3><p class="one">{% include tr.html o=e.oneline %}</p><span class="more"><span class="o">{% include tr.html o=u.more_detail %}</span><span class="c">{% include tr.html o=u.close %}</span></span></summary>
+<div class="detail"><ul>{% for pt in e.points[L] %}<li>{% include tr.html o=pt %}</li>{% endfor %}</ul></div></details>
+{%- endfor %}
+</div>
+<table class="edu reveal">
+{%- for ed in c.education %}
+<tr><th>{% include tr.html o=ed.label %}</th><td>{% include tr.html o=ed.text %}</td></tr>
+{%- endfor %}
+<tr><th>{% include tr.html o=c.tools_label %}</th><td>{% for tl in c.tools[L] %}<span class="tag">{{ tl | escape }}</span>{% endfor %}</td></tr>
+</table>
+</div></section>
+{%- endif %}
+
+<!-- 5. 聯絡 -->
+<section id="contact" class="contact"><div class="wrap">
+<div class="label">{% include tr.html o=c.contact.label %}</div><h2>{% include tr.html o=c.contact.heading %}</h2>
+<p>{% include tr.html o=c.contact.text %}</p>
+<div class="btns"><a class="btn primary" href="{{ mail }}">{{ c.site.contact_button | escape }}</a></div>
+</div></section>
+</main>
+<footer>{{ c.site.footer | escape }}</footer>
+</body>
+</html>

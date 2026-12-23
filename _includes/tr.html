@@ -1,0 +1,10 @@
+{%- comment -%}
+  文字小工具：
+  1. 依目前頁面的語言，挑出 zh 或 en 那一份；只有一份文字時就直接用那份
+  2. 只把【待補…】【請確認…】【待確認…】【可補…】【取自…】這類提醒標成紅字；其他【】照常顯示
+  一般維護不需要改。
+{%- endcomment -%}
+{%- assign s = include.o[page.lang] | default: include.o -%}
+{%- comment -%} 中文頁：數字、英文前後的空格和「～」不換行，避免「9～ / 14」「約 20 / 位」這種斷句 {%- endcomment -%}
+{%- if page.lang != "en" -%}{%- assign s = s | replace: " ", " " | replace: "～", "⁠～⁠" -%}{%- endif -%}
+{%- assign parts = s | split: "【" -%}{%- for part in parts -%}{%- if forloop.first -%}{{ part | escape }}{%- else -%}{%- assign head = part | slice: 0, 2 -%}{%- if head == "待補" or head == "請確" or head == "待確" or head == "可補" or head == "取自" -%}<span class="todo">【{{ part | escape }}</span>{%- else -%}【{{ part | escape }}{%- endif -%}{%- endif -%}{%- endfor -%}

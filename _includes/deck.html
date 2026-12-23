@@ -8,15 +8,15 @@
 {%- for g in include.items -%}
 {%- assign o2 = forloop.index0 | times: 2 | minus: n | plus: 1 -%}
 {%- capture gid %}g-{{ include.id }}-{{ forloop.index }}{% endcapture -%}
-<a class="tc" href="#{{ gid }}" style="--i:{{ forloop.index0 }};--o:{{ o2 }}" title="{{ g.caption | escape }}">
+<a class="tc" href="#{{ gid }}" style="--i:{{ forloop.index0 }};--o:{{ o2 }}" title="{% include tr.html o=g.caption %}">
 <span class="back"></span>
-<span class="face"{% if g.image != "" %} style="--img:url('{{ g.image | relative_url }}')"{% endif %}><em>{{ g.caption | escape }}</em></span>
+<span class="face"{% if g.image != "" %} style="--img:url('{{ g.image | relative_url }}')"{% endif %}><em>{% include tr.html o=g.caption %}</em></span>
 </a>
 {%- endfor -%}
 </div>
 {%- for g in include.items -%}
 {%- capture gid %}g-{{ include.id }}-{{ forloop.index }}{% endcapture -%}
-<div class="lightbox" id="{{ gid }}"><a class="lb-close" href="#_" aria-label="關閉"></a>
-<figure>{% if g.image != "" %}<img src="{{ g.image | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy">{% endif %}<figcaption>{{ g.caption | escape }}</figcaption></figure></div>
+<div class="lightbox" id="{{ gid }}"><a class="lb-close" href="#_" aria-label="close"></a>
+<figure><div class="lb-img" role="img" aria-label="{% include tr.html o=g.caption %}"{% if g.image != "" %} style="--img:url('{{ g.image | relative_url }}')"{% endif %}></div><figcaption>{% include tr.html o=g.caption %}</figcaption></figure></div>
 {%- endfor -%}
 {%- endif -%}

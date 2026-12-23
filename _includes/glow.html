@@ -1,0 +1,36 @@
+{%- comment -%}
+  自我介紹「逐字亮起」：把文字拆成一個個字（英文按單字），隨捲動依序變深。
+  **強調字** 變斜體；[[檔名]] 插入 images/icons/檔名.png。
+  螢幕閱讀器會讀完整句子（另外放一份不拆字的版本）。一般維護不需要改。
+{%- endcomment -%}
+{%- assign raw = include.o[page.lang] | default: include.o | strip | replace: "
+
+", " ¶ " | replace: "
+", " " -%}
+{%- assign k = 0 -%}
+{%- capture body -%}
+{%- assign segs = raw | split: "**" -%}
+{%- for seg in segs -%}
+{%- assign em = forloop.index0 | modulo: 2 -%}
+{%- if em == 1 %}<em>{% endif -%}
+{%- assign bits = seg | split: "[[" -%}
+{%- for bit in bits -%}
+{%- if forloop.first -%}{%- assign txt = bit -%}{%- else -%}
+{%- assign ic = bit | split: "]]" -%}
+<img class="ic" src="{{ ic[0] | prepend: 'images/icons/' | append: '.png' | relative_url }}" alt="" style="--k:{{ k }}">
+{%- assign txt = ic[1] -%}
+{%- endif -%}
+{%- if page.lang == "en" -%}
+{%- assign words = txt | split: " " -%}
+{%- if txt != "" and txt != nil -%}{%- assign first = txt | slice: 0 -%}{%- if first == " " %}{{ " " }}{% endif -%}{%- endif -%}
+{%- for w in words -%}{%- if w == "¶" -%}<span class="pb"></span>{%- else -%}<span style="--k:{{ k }}">{{ w | escape }}</span>{%- endif -%}{% unless forloop.last %}{{ " " }}{% endunless %}{%- assign k = k | plus: 1 -%}{%- endfor -%}
+{%- assign size = txt | size -%}{%- if size > 0 -%}{%- assign lastc = txt | slice: -1 -%}{%- if lastc == " " %}{{ " " }}{% endif -%}{%- endif -%}
+{%- else -%}
+{%- assign txt = txt | replace: " ¶ ", "¶" -%}{%- assign chars = txt | split: "" -%}
+{%- for ch in chars -%}{%- if ch == "¶" -%}<span class="pb"></span>{%- elsif ch == " " and prev == "¶" -%}{%- elsif ch == " " -%}<span style="--k:{{ k }}">&nbsp;</span>{%- else -%}<span style="--k:{{ k }}">{{ ch | escape }}</span>{%- endif -%}{%- assign prev = ch -%}{%- assign k = k | plus: 1 -%}{%- endfor -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if em == 1 %}</em>{% endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+<p class="glow reveal-none"><span class="sr">{{ raw | remove: "**" | remove: "¶" | escape }}</span><span aria-hidden="true" style="--n:{{ k }}">{{ body }}</span></p>

@@ -1,13 +1,13 @@
 # Laura 個人作品集網站：上線與維護手冊
 
 > 這份手冊會顯示在 GitHub repo 的首頁，隨時打開都看得到。
-> 版本：2026-12-21
+> 版本：2026-12-23（中英雙語版）
 
 ---
 
 ## 先看這裡：三句話搞懂這個網站
 
-1. **網站上所有的文字、照片、影片，都只在一個檔案裡改：`_data/content.yml`。**
+1. **網站上所有的文字、照片、影片，都只在一個檔案裡改：`_data/content.yml`。** 中文和英文寫在同一個檔案裡，上下並排。
 2. **照片放進 `images` 資料夾，影片放進 `videos` 資料夾。**
 3. **改完按「Commit changes」存檔，1～3 分鐘後網站會自動更新。** 不用安裝任何軟體，全部在 GitHub 網頁上完成。
 
@@ -21,7 +21,8 @@
 | `images/` | 照片 | ✅ 換照片時 |
 | `videos/` | 影片 | ✅ 換影片時 |
 | `README.md` | 這份手冊 | 不用 |
-| `index.html` | 網站版型（排版骨架） | ❌ 不用動 |
+| `index.html`、`en/index.html` | 中文頁、英文頁的入口（只有幾行設定） | ❌ 不用動 |
+| `_layouts/home.html` | 網站版型（排版骨架，中英文共用） | ❌ 不用動 |
 | `assets/style.css` | 顏色、字體、動畫 | ❌ 不用動 |
 | `_includes/` | 版型用的小工具 | ❌ 不用動 |
 | `_config.yml` | 網站基本設定 | ❌ 不用動 |
@@ -57,120 +58,101 @@
 
 ---
 
-## 三、日常更新：每個元件怎麼改
+## 三、日常更新：每個區塊怎麼改
 
 ### 共通步驟：怎麼編輯 content.yml
-1. 在 repo 裡點進 `_data` → `content.yml`。
-2. 按右上角的**鉛筆圖示 ✏️**（Edit this file）。
-3. 找到要改的地方，直接改文字。（按 `Ctrl + F` 可以搜尋文字）
-4. 按右上角綠色的「**Commit changes...**」→ 再按一次「**Commit changes**」。
-5. 1～3 分鐘後，重新整理網站就會看到更新。
+1. 打開 repo，點 `_data` 資料夾 → `content.yml`。
+2. 點右上角的**鉛筆圖示**（Edit this file）。
+3. 修改文字。
+4. 按右上角綠色的「**Commit changes**」→ 再按一次「**Commit changes**」。
+5. 1～3 分鐘後打開網站，按 `Ctrl + F5` 重新整理。
+
+### 中英文怎麼改
+有兩種語言的地方，都會有 `zh:`（中文）和 `en:`（英文）兩份：
+```yaml
+    title: {zh: 門市銷售培訓與認證, en: Retail Sales Training & Certification}
+```
+或寫成上下兩行：
+```yaml
+    sub:
+      zh: 涵蓋近 100 間門市｜新人訓練推薦度提升 9～14 個百分點
+      en: Nearly 100 stores | New-hire training recommendation up 9–14 percentage points
+```
+- 中文頁是網站首頁；英文頁是網址後面加 `/en/`。上方的「🌐 語言」選單可以切換。
+- 改中文時記得順手改英文，兩邊才會一致。
+- 寫在 `{ }` 裡的文字如果有**半形逗號 ,**，要用雙引號把那段包起來，例如 `en: "TOEIC 940, GEPT Elementary"`。
 
 ### 網站區塊 ↔ content.yml 對照表
 
-| 網站上看到的 | 在 content.yml 找這一段 |
-|---|---|
-| 瀏覽器分頁標題、左上角名字、頁尾、聯絡信箱、按鈕文字 | `site:` |
-| 最上方風景封面照、大頭照、大標題、副標、四個亮點數字 | `hero:` |
-| 首屏下方深色橫條（現職、經歷、學歷、語言） | `snapshot:` |
-| 三大代表作 | `featured_section:`（區塊標題）、`featured:`（卡片內容） |
-| 作品影片 | `videos_section:`、`videos:` |
-| 能力地圖 | `skills_section:`、`skills:` |
-| 工作經歷 | `experience_section:`、`experience:` |
-| 其他專案 | `projects_section:`、`projects:` |
-| 我的工作方法 | `how_section:`、`how:` |
-| 學歷・證照・工具 | `education_section:`、`education:`、`tools:` |
-| 最下面的「歡迎交流」 | `contact:` |
+| 網站上看到的 | content.yml 裡的位置 | 照片 |
+|---|---|---|
+| 上方選單、按鈕上的小字 | `ui:` | — |
+| ① 開場動畫（角色捧筆電） | `opening:` | `hero-avatar.png` |
+| ① 開場動畫關閉時的風景封面 | `cover_photo:` | `landscape.jpg` |
+| ② 大標題、自我介紹 | `intro:` | `portrait.jpg` |
+| ③ 6 個精選專案 | `projects:` | 見下方照片清單 |
+| ④ 經歷、學歷、工具 | `experience:`、`education:`、`tools:` | — |
+| ⑤ 聯絡 | `contact:` | — |
 
-### 1. 改文字
-直接改冒號後面的字就好。例如：
-```yaml
-title: 教育訓練 × 招募錄用
+### 1. 開場動畫（角色捧筆電 → 往下滑鑽進螢幕）
+- **還沒有角色圖時保持 `show: false`**，最上方會顯示風景封面照。
+- 角色圖做好後：
+  1. 圖片命名為 `hero-avatar.png`，上傳到 `images` 資料夾。
+  2. 把圖傳給 Claude，請它量「筆電螢幕在圖裡的位置」，把結果填進 `screen_x`、`screen_y`、`screen_w`、`screen_h`。
+  3. 把 `opening:` 下面的 `show: false` 改成 `show: true`。
+- 滑到底時螢幕沒有蓋滿整個畫面，就把 `zoom` 調大（例如 6 → 8）。
+- 筆電螢幕上顯示的字在 `screen_text`。
+- 角色圖的生成提示詞（貼到 ChatGPT，並附上一張你的正面照）：
 ```
-改成
-```yaml
-title: 教育訓練 × 招募錄用 × 人才發展
+Turn the person in this photo into a 3D animated character in a soft Pixar-like style.
+Front view, upper body, centered, looking at the camera with a calm friendly expression.
+They are holding an open pastel pink laptop with both hands at chest height,
+the laptop screen facing the viewer and fully visible, screen area plain light gray.
+Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:3 landscape, 2400px wide.
 ```
+  重點：筆電螢幕要**正對鏡頭、完整可見、純色**，網站才能把字疊上去。
 
-### 2. 換照片
-1. 準備照片，**檔名只用英文、數字、減號**（例如 `portrait.jpg`），不要有中文或空格。
-2. 進 `images` 資料夾 → 右上「**Add file**」→「**Upload files**」→ 拖進照片 → **Commit changes**。
-3. 如果檔名和 content.yml 裡寫的一樣，網站就會自動換上；檔名不同的話，到 content.yml 把路徑改成新檔名。
+### 2. 自我介紹（逐字亮起）
+- `intro: text:` 的文字會隨著往下滑，一個字一個字亮起來。建議中文 80～150 字。
+- 用 `**兩個星號**` 包起來的字會變成斜體強調字。
+- 想在句子中間插小圖示：把去背 PNG 上傳到 `images/icons/`（例如 `laptop.png`），在文字裡寫 `[[laptop]]`。
 
-目前網站用到的照片：
+### 3. 精選專案
+- 每張卡片只露出：大圖（`photo`）、大標題（`title`）、小字（`sub`）。
+- 點開才看到：3 個亮點（`points`）、塔羅牌照片（`gallery`）、影片（`video`，只有專案 3 有）。
+- 每張卡片展開後最下面那句「歡迎來信聊聊」在 `projects_section: more_text:`。
 
-| 位置 | content.yml 欄位 | 預設檔名 | 建議規格 |
-|---|---|---|---|
-| 最上方風景封面 | `hero` → `cover_photo` | `images/landscape.jpg` | 橫式，寬 2000 像素以上 |
-| 大頭照 | `hero` → `photo` | `images/portrait.jpg` | 直式 4:5 |
-| 代表作 1（營業端訓練） | `featured` 第 1 張 → `photo` | `images/training.jpg` | 橫式或方形 |
-| 代表作 2（照會守門） | `featured` 第 2 張 → `photo` | `images/reference.jpg` | 照會題綱示意圖 |
-| 代表作 3（人力分析） | `featured` 第 3 張 → `photo` | `images/recruit-site.jpg` | 招募網站截圖 |
-| 影片封面 | `videos` → `poster` | `images/video1.jpg`、`video2.jpg` | 16:9 |
+### 4. 換照片
+1. 準備照片，**用英文小寫和連字號命名**，例如 `training-1.jpg`（不要用中文檔名、不要有空格）。
+2. 進 repo 的 `images` 資料夾 →「**Add file**」→「**Upload files**」→ 拖進照片 →「**Commit changes**」。
+3. 檔名和 content.yml 裡寫的一樣，網站就會自動換上；**同名上傳會直接覆蓋舊照片**。
+4. 照片建議寬度 1600px 以內、每張 500KB 以內，網站開起來比較快。
+5. 照片還沒上傳的地方，卡片會顯示墨綠色封面和編號、塔羅牌會顯示牌面圖案，不會破圖。照片一上傳就會自動蓋上去。
+6. 照會、人力報表、試用期評核、個人知識庫的圖是用虛構資料畫的示意圖，已經放在 `images` 裡。
 
-💡 照片大小建議每張 500KB 以內，網站開起來才快。可以用免費的 [squoosh.app](https://squoosh.app) 壓縮。
+| 用途 | 比例 | 建議尺寸 |
+|---|---|---|
+| 專案卡片大圖（`photo`） | 橫式 4:3 | 1600 × 1200 |
+| 塔羅牌照片（`gallery`） | 直式 2:3 | 800 × 1200 |
+| 大頭照 | 直式 4:5 | 800 × 1000 |
+| 風景封面 | 橫式 | 寬 2000 |
+| 開場角色圖 | 橫式 4:3、PNG | 2400 × 1800 |
 
-**還沒有照片時**：把欄位寫成 `photo: ""`，網站會顯示灰色斜紋色塊和提示字。
+### 5. 換影片
+- 影片放在專案 3（`video: videos/video1.mp4`，封面 `video_poster`）。
+- 影片超過 100MB，或想放 YouTube：把影片 ID 貼在 `youtube: ""` 的引號裡，網站就改播 YouTube。
 
-### 3. 換影片
-有兩種放法，擇一：
+### 6. 新增、刪除、隱藏、調整順序
+- **新增**：複製一整筆（從 `- show: true` 到下一個 `- show:` 之前），貼在想要的位置再改內容。
+- **刪除**：把那一整筆刪掉。
+- **隱藏**：`show: true` 改成 `show: false`，之後想放回來再改成 `true`。
+- **調整順序**：整筆剪下、貼到新位置。專案編號 01、02… 會自動重排。
 
-**A. 直接放在 GitHub（影片小於 100MB）**
-1. 檔名用英文，例如 `video1.mp4`，上傳到 `videos` 資料夾。
-2. content.yml 的 `videos` 裡，`file:` 寫 `videos/video1.mp4`，`youtube:` 保持 `""`。
+### 7. 標示「待補」
+寫成【待補…】【請確認…】【待確認…】【可補…】【取自…】的文字會變紅字。上線前記得全部補完或刪掉。
 
-**B. 放在 YouTube（影片較大，建議用這個）**
-1. 上傳到 YouTube，可見度選「**不公開**」（有連結的人才看得到）。
-2. 複製網址 `https://www.youtube.com/watch?v=AbCdEf123` 裡 `v=` 後面那串（`AbCdEf123`）。
-3. 貼到 content.yml：`youtube: AbCdEf123`。有填 youtube 時，`file` 會被忽略。
-
-### 4. 新增一筆（例如再加一個專案）
-1. 在 `projects:` 底下，複製一整筆現有的專案（從 `- show: true` 那一行，到下一個 `- show:` 前面為止）。
-2. 貼在你想要的位置，**縮排要和其他筆一樣**。
-3. 改內容，存檔。
-
-經歷、亮點數字、能力地圖、學歷都是同樣的做法：複製一整筆、貼上、改字。
-
-### 5. 刪除一筆
-把那一整筆刪掉（從 `- ` 開頭那一行，到下一筆的 `- ` 前面為止）。
-不確定以後還要不要用，建議改用「隱藏」。
-
-### 6. 隱藏／顯示
-- **隱藏一張卡片**：把該筆的 `show: true` 改成 `show: false`。
-  例如 AI 案例目前就是 `show: false`，補完內容後改成 `true` 就會出現。
-- **隱藏一整個區塊**：例如不想要「我的工作方法」，把 `how_section:` 裡的 `show: true` 改成 `false`。上方選單也會跟著拿掉。
-
-### 7. 調整順序
-網站上的順序＝content.yml 裡由上到下的順序。
-把一整筆剪下（Ctrl + X），貼到想要的位置（Ctrl + V），縮排保持一致就好。
-
-### 8. 標示「待補」
-寫成 **【待補…】【請確認…】【待確認…】【可補…】【取自…】** 的地方會自動變成**紅字**，提醒你還沒補。
-例如：`text: 培訓與人資約 4 年【請確認】` → 「【請確認】」會是紅字。
-其他的【】（例如 `【人資】2年`）會照常顯示，不會變紅。
-**正式對外分享前，記得把所有【】都補完或刪掉。** 在 content.yml 按 `Ctrl + F` 搜尋「【待」「【請」「【可補」就能找出來。
-
-### 9. 換聯絡信箱
-改 `site:` 裡的 `email:`。網站上不會顯示信箱文字，只有「發信聯絡」按鈕會寄到這個信箱。
-⚠️ 提醒：repo 是公開的，信箱雖然不顯示在畫面上，有心人還是看得到。建議之後改用求職專用信箱。
-
-### 10. 塔羅牌照片（gallery）
-代表作和其他專案都可以加一組照片。點開「看做法」時，照片會像塔羅牌一樣從牌堆發出、展開、翻面；點任一張牌可以放大看，點旁邊空白處關閉。
-
-在那一筆的 `tags:` 下面加 `gallery:`（目前前三張代表作和「校園招募」已經先放好範例）：
-```yaml
-    tags: [訓練主導, 講師, 評量設計]
-    gallery:
-      - image: images/training-1.jpg
-        caption: 能力檢定現場
-      - image: images/training-2.jpg
-        caption: 實體課程主持
-```
-- 建議每組 **2～5 張**，照片用**直式 2：3**（例如 800 × 1200），主體放在中間。
-- `caption` 是牌面下方的小字，也是放大時的說明。
-- 還沒有照片時寫成 `image: ""`，牌面會顯示灰色斜紋。
-- 不想要這組照片，把整段 `gallery:` 刪掉就好。
-- 示意圖（例如照會題綱、流程圖）請用自己重畫的虛構版本，不要放公司內部表單截圖。
+### 8. 換聯絡信箱
+改 `site: email:`。網站上所有「contact me」按鈕都會寄到這個信箱，畫面上不會顯示信箱文字。
 
 ---
 
@@ -221,6 +203,7 @@ repo 和網站都是**公開**的，每次上傳前看一下：
 - [ ] 照片和影片裡沒有學員的臉、學校 Logo、公司招牌或制服 Logo
 - [ ] 沒有中文姓名、電話、住址
 - [ ] 原始素材（Word 檔、年度計畫簡報）**絕對不要上傳到這個 repo**，留在自己的電腦或私人雲端
+- [ ] 個人知識庫只放示意畫面，**不要放真實網址、名稱或截圖**
 
 ---
 
@@ -230,3 +213,4 @@ repo 和網站都是**公開**的，每次上傳前看一下：
 |---|---|
 | 2026-12-21 | 第一版：網站改成「content.yml＋版型」結構，可以不改程式碼更新內容 |
 | 2026-12-22 | 新增塔羅牌照片展開（gallery）；紅字只標待補類提醒；修正手機版大頭照太小 |
+| 2026-12-23 | 改版：中英雙語＋語言選單；精簡成 5 個區塊（開場動畫、自我介紹、6 個精選專案、經歷與學歷、聯絡）；專案卡片只露出照片和標題，點開看亮點；個人知識庫改成示意畫面 |
