@@ -95,8 +95,12 @@
 <ol class="bt">
 {%- for b in c.beyond %}
 <li class="bt-item reveal">
-<div class="bt-media">{% if b.video and b.video != "" %}<video controls preload="none" playsinline{% if b.image != "" %} poster="{{ b.image | relative_url }}"{% endif %}><source src="{{ b.video | relative_url }}" type="video/mp4"></video>{% else %}<div class="bt-img" role="img" aria-label="{% include tr.html o=b.title %}"{% if b.image != "" %} style="--img:url('{{ b.image | relative_url }}')"{% endif %}></div>{% endif %}</div>
 <div class="bt-txt"><span class="bt-n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><h3>{% include tr.html o=b.title %}</h3><p>{% include tr.html o=b.text %}</p></div>
+{%- if b.video and b.video != "" %}
+<div class="bt-media"><video controls preload="none" playsinline{% if b.image != "" %} poster="{{ b.image | relative_url }}"{% endif %}><source src="{{ b.video | relative_url }}" type="video/mp4"></video></div>
+{%- elsif b.image and b.image != "" %}
+<div class="bt-media"><div class="bt-img" role="img" aria-label="{% include tr.html o=b.title %}" style="--img:url('{{ b.image | relative_url }}')"></div></div>
+{%- endif %}
 </li>
 {%- endfor %}
 </ol>

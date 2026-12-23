@@ -93,7 +93,7 @@
 | ② 大標題、自我介紹 | `intro:` | `portrait.jpg` |
 | ② 適合職位（標題下方小標籤） | `intro: roles:` | — |
 | ③ 5 個精選專案 | `projects:` | 見下方照片清單 |
-| ④ 工作之外（深色區塊：剪輯時間軸＋知識庫） | `beyond_section:`、`beyond:`、`beyond_projects:` | `beyond-1.jpg`、`podcast.jpg`、`travel-1.jpg`、`kb-demo*.jpg` |
+| ④ 工作之外（深色區塊：剪輯時間軸＋知識庫） | `beyond_section:`、`beyond:`、`beyond_projects:` | `podcast.jpg`、`travel-1.jpg`、`kb-demo*.jpg` |
 | ⑤ 經歷、學歷、工具 | `experience:`、`education:`、`tools:` | — |
 | ⑥ 聯絡 | `contact:` | — |
 
@@ -129,7 +129,7 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 - `gallery: []`＝這張卡片不放塔羅牌照片。
 
 ### 3-1. 工作之外（深色區塊）
-- `beyond:` 是剪輯時間軸，每一站有 `title`、`text`、`image`（16:9 封面）、`video`（影片檔，沒有就寫 `""`，會改顯示 image）。
+- `beyond:` 是剪輯時間軸，每一站是「大標＋說明」，影片放在正下方。`video`＝影片檔、`image`＝影片封面（16:9）；兩個都寫 `""` 就只顯示文字（例如講師宣傳片）。
 - 想加第 4 支影片：複製一整站（從 `- title:` 到 `video:`），貼在最後再改內容，影片放進 `videos` 資料夾。
 - `beyond_section: tools:` 是「使用工具」標籤。
 - `beyond_projects:` 是下方的作品卡片（目前是個人知識庫 demo），寫法和精選專案一樣。
@@ -140,7 +140,7 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 3. 檔名和 content.yml 裡寫的一樣，網站就會自動換上；**同名上傳會直接覆蓋舊照片**。
 4. 照片建議寬度 1600px 以內、每張 500KB 以內，網站開起來比較快。
 5. 照片還沒上傳的地方，卡片會顯示墨綠色封面和編號、塔羅牌會顯示牌面圖案，不會破圖。照片一上傳就會自動蓋上去。
-6. 試用期的關鍵架構圖（`probation.jpg`）、工作之外第 1 站的圖（`beyond-1.jpg`）、個人知識庫的畫面（`kb-demo*.jpg`）是 Claude 畫的，不含任何內部資料。
+6. 試用期的關鍵架構圖（`probation.jpg`）、個人知識庫的畫面（`kb-demo*.jpg`）是 Claude 畫的，不含任何內部資料。
 7. 有其他人或公司資訊的照片，先傳給 Claude 用可愛貼紙遮住再上傳（原檔不要進 repo）。
 
 | 用途 | 比例 | 建議尺寸 |
@@ -150,7 +150,7 @@ Plain warm off-white background (#f8f6f1), soft studio lighting, high detail, 4:
 | 大頭照 | 直式 4:5 | 800 × 1000 |
 | 風景封面 | 橫式 | 寬 2000 |
 | 開場角色圖 | 橫式 4:3 | 1448 × 1086 以上 |
-| 工作之外時間軸圖 | 橫式 16:9 | 1600 × 900 |
+| 工作之外影片封面 | 橫式 16:9 | 1280 × 720 |
 
 ### 5. 換影片
 - 專案 3 的影片：`video: videos/video1.mp4`，封面 `video_poster`。

@@ -229,13 +229,13 @@ beyond_section:
   tools_label: {zh: 使用工具, en: Tools}
   tools: [Premiere Pro, Claude]
 
-# 時間軸的每一站：image＝圖片（16:9）；video＝影片檔（有影片就會顯示播放器，image 當封面）
+# 時間軸的每一站：文字在上、影片在下。video＝影片檔，image＝影片封面（16:9）；兩個都留空＝只顯示文字
 beyond:
   - title: {zh: 講師宣傳影片, en: Trainer Promo Videos}
     text:
-      zh: 在企業管理顧問公司時期，開始幫講師剪輯宣傳影片。（影片不公開，此為示意圖）
-      en: At the consulting firm, I started editing promo videos for our trainers. (Not public; illustration shown.)
-    image: images/beyond-1.jpg
+      zh: 在企業管理顧問公司時期，開始幫講師剪輯宣傳影片。（影片不公開）
+      en: At the consulting firm, I started editing promo videos for our trainers. (Videos not public.)
+    image: ""
     video: ""
   - title: {zh: Podcast 片段, en: Podcast Clip}
     text:
